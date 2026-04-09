@@ -1,0 +1,51 @@
+# ============================================================
+# Docker Compose — OMRE Infrastructure
+# MongoDB + Neo4j + ChromaDB
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ── MongoDB ────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: omre-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: omre
+    restart: unless-stopped
+
+  # ── Neo4j ──────────────────────────────────────────────────
+  neo4j:
+    image: neo4j:5
+    container_name: omre-neo4j
+    ports:
+      - "7474:7474"  # Browser UI
+      - "7687:7687"  # Bolt protocol
+    volumes:
+      - neo4j_data:/data
+    environment:
+      NEO4J_AUTH: neo4j/password123
+      NEO4J_PLUGINS: '["apoc"]'
+    restart: unless-stopped
+
+  # ── ChromaDB ───────────────────────────────────────────────
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: omre-chromadb
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  neo4j_data:
+  chroma_data:
