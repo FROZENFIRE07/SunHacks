@@ -1,50 +1,72 @@
-// ============================================================
-// ReasoningSteps — Expandable section showing reasoning chain
-// ============================================================
-
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import type { ReasoningStep } from '../types';
 
-interface Props {
-  steps: ReasoningStep[];
-}
+interface Props { steps: ReasoningStep[]; }
 
-const stepEmoji: Record<string, string> = {
-  pro: '✅',
-  con: '❌',
-  fact: '📊',
-  risk: '⚠️',
+const TYPE_CONFIG: Record<string, { icon: string; label: string; color: string }> = {
+  pro:  { icon: 'check_circle', label: 'Pro',  color: '#4ade80' },
+  con:  { icon: 'cancel',       label: 'Con',  color: '#ffb4ab' },
+  fact: { icon: 'info',         label: 'Fact', color: '#adc6ff' },
+  risk: { icon: 'warning',      label: 'Risk', color: '#ffb786' },
 };
 
 export default function ReasoningSteps({ steps }: Props) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="expandable-section" id="reasoning-steps-section">
-      <div className="expandable-header" onClick={() => setExpanded(!expanded)}>
+    <div className="expandable-section">
+      <motion.div
+        className="expandable-header"
+        onClick={() => setExpanded(!expanded)}
+        whileHover={{ x: 2 }}
+        whileTap={{ scale: 0.99 }}
+      >
         <div className="expandable-header-left">
-          <span className="expandable-icon">🧩</span>
-          <span className="expandable-title">Reasoning Steps</span>
-          <span className="expandable-count">{steps.length}</span>
+          <span className="expandable-title">Reasoning Logic & Trade-offs</span>
         </div>
-        <span className={`expandable-chevron ${expanded ? 'open' : ''}`}>▼</span>
-      </div>
+        <span className="section-rule" />
+        <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }}>
+          <span className="material-symbols-outlined" style={{ fontSize: 16, color: 'var(--outline)' }}>expand_more</span>
+        </motion.span>
+      </motion.div>
 
-      {expanded && (
-        <div className="expandable-body">
-          {steps.map((step, i) => (
-            <div key={i} className="reasoning-step" id={`step-${i}`}>
-              <span className={`step-type-badge ${step.stepType}`}>
-                {stepEmoji[step.stepType]} {step.stepType}
-              </span>
-              <span className="step-content">{step.content}</span>
-              <span className="step-confidence">
-                {Math.round(step.confidence * 100)}%
-              </span>
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            style={{ overflow: 'hidden' }}
+          >
+            <div className="reasoning-grid">
+              {steps.map((step, i) => {
+                const cfg = TYPE_CONFIG[step.stepType] || TYPE_CONFIG.fact;
+                return (
+                  <motion.div
+                    key={i}
+                    className="reasoning-step"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.08, duration: 0.3 }}
+                    whileHover={{ y: -2, backgroundColor: 'var(--surface-bright)' }}
+                  >
+                    <div className="intent-stripe" style={{ background: cfg.color, opacity: 0.5 }} />
+                    <div className="step-top-row">
+                      <span className="material-symbols-outlined filled step-type-icon" style={{ color: cfg.color }}>
+                        {cfg.icon}
+                      </span>
+                      <span className="step-type-badge">{cfg.label}: {step.content.split(' ').slice(0, 2).join(' ')}</span>
+                    </div>
+                    <div className="step-content">{step.content}</div>
+                  </motion.div>
+                );
+              })}
             </div>
-          ))}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

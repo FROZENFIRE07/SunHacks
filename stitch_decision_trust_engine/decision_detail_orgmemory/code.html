@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Decision Detail - OrgMemory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4d8eff",
+                    "background": "#131315",
+                    "inverse-surface": "#e5e1e4",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#424754",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-container": "#00285d",
+                    "on-secondary-fixed": "#001a42",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#9fb5e7",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-secondary-fixed-variant": "#304671",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#311400",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-tertiary-container": "#461f00",
+                    "on-background": "#e5e1e4",
+                    "error-container": "#93000a",
+                    "outline": "#8c909f",
+                    "inverse-on-surface": "#313032",
+                    "primary": "#adc6ff",
+                    "on-secondary": "#182f59",
+                    "on-surface-variant": "#c2c6d6",
+                    "surface-container-lowest": "#0e0e10",
+                    "tertiary-fixed": "#ffdcc6",
+                    "secondary": "#b1c6f9",
+                    "surface-bright": "#39393b",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-container-highest": "#353437",
+                    "on-tertiary": "#502400",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-surface": "#e5e1e4",
+                    "surface-dim": "#131315",
+                    "tertiary": "#ffb786",
+                    "on-primary": "#002e6a",
+                    "on-primary-fixed-variant": "#004395",
+                    "surface-tint": "#adc6ff",
+                    "tertiary-container": "#df7412",
+                    "secondary-fixed-dim": "#b1c6f9",
+                    "surface-container-low": "#1c1b1d",
+                    "surface": "#131315",
+                    "on-error": "#690005",
+                    "inverse-primary": "#005ac2",
+                    "surface-container": "#201f22",
+                    "surface-variant": "#353437",
+                    "on-primary-fixed": "#001a42",
+                    "secondary-container": "#304671"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131315;
+            color: #e5e1e4;
+            font-family: 'Inter', sans-serif;
+        }
+        .obsidian-glow {
+            background: linear-gradient(135deg, #adc6ff 0%, #4d8eff 100%);
+        }
+        .glass-panel {
+            background: rgba(53, 52, 55, 0.6);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#131315] flex justify-between items-center h-16 px-6 w-full max-w-full font-manrope tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold bg-gradient-to-r from-[#adc6ff] to-[#4d8eff] bg-clip-text text-transparent">OrgMemory</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#e5e1e4] opacity-70 hover:bg-[#39393b] transition-colors duration-200 px-3 py-1" href="#">Intelligence</a>
+<a class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1 px-3" href="#">Decisions</a>
+<a class="text-[#e5e1e4] opacity-70 hover:bg-[#39393b] transition-colors duration-200 px-3 py-1" href="#">Provenance</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#adc6ff] p-2 hover:bg-[#39393b] rounded-lg transition-colors">hub</button>
+<button class="material-symbols-outlined text-[#adc6ff] p-2 hover:bg-[#39393b] rounded-lg transition-colors">mail</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="User profile" data-alt="close-up portrait of a professional man with a neutral expression in a dark studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbt2I0dCOx6ZXK_uZuNMLijyP-eXilsIOAGaJXAwVVhW8aPsT3_arFUwKkzxBdrgHJA9ZGE2MIWGgFTbdaGpHbZMUO8XklOt0eVa-yghg2s4crWaB55hmk-0G5l9jlVNU49T55Mp__lUVwQH-lL4sFZE08sn6GAnlOBmDsp3Cgso0ojrGdWv6gH4k5AZ6dUouDdq9aYkTJ_y0sXK1Y4ErMUpJ5X47ReB3AKAAwMDt3c2kGL5ru5qGSki8MmLB3pVt00nQ04TfZZZ0"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#1c1b1d] hidden md:flex flex-col py-6 border-r border-transparent shadow-[40px_0_40px_rgba(53,52,55,0.06)] z-40 transition-all duration-300 ease-in-out">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<div class="font-manrope font-bold text-[#e5e1e4] text-sm">Forensic Intel</div>
+<div class="text-[10px] text-outline uppercase tracking-widest">Deep-Obsidian Protocol</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 py-3 text-[#e5e1e4] opacity-50 pl-5 hover:bg-[#2a2a2c] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">psychology</span>
+<span class="font-inter text-sm font-medium">Intelligence</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#adc6ff] font-semibold border-l-4 border-[#adc6ff] pl-4 bg-[#2a2a2c]/50 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">gavel</span>
+<span class="font-inter text-sm font-medium">Decisions</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#e5e1e4] opacity-50 pl-5 hover:bg-[#2a2a2c] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="font-inter text-sm font-medium">Provenance</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#e5e1e4] opacity-50 pl-5 hover:bg-[#2a2a2c] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">history</span>
+<span class="font-inter text-sm font-medium">Audit Trail</span>
+</a>
+<a class="flex items-center gap-3 py-3 text-[#e5e1e4] opacity-50 pl-5 hover:bg-[#2a2a2c] hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full obsidian-glow text-on-primary-container py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 scale-95 active:opacity-80 transition-transform">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Analysis
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 md:pl-72 pr-6 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12 ml-[10%]">
+<div class="flex items-center gap-4 mb-4">
+<span class="text-xs font-label uppercase tracking-widest text-outline">Decision ID: DE-8829-X</span>
+<span class="px-3 py-0.5 rounded-full text-[10px] font-bold bg-primary-container/20 text-primary border border-primary/30">LATEST ITERATION</span>
+</div>
+<h1 class="font-headline text-5xl font-extrabold text-on-surface mb-6 leading-tight">Implement Post-Quantum Encryption across Tier-1 Infrastructure?</h1>
+<div class="glass-panel p-8 rounded-xl border border-outline-variant/10">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+<div>
+<div class="text-xs font-label uppercase tracking-[0.2em] text-outline mb-2">Primary Conclusion</div>
+<p class="font-headline text-2xl text-primary-fixed leading-relaxed">Recommended for immediate phased deployment. While initial latency increases by 4.2%, the mitigation of "Store Now, Decrypt Later" risks outweighs the operational overhead.</p>
+</div>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Reasoning Section (Expanded Logic) -->
+<section class="lg:col-span-8 space-y-10">
+<div class="flex items-center justify-between ml-[10%] mb-4">
+<h2 class="font-headline text-xl font-bold">Reasoning Nodes</h2>
+<div class="flex items-center gap-2">
+<span class="text-xs text-outline font-label">Confidence Mean:</span>
+<span class="px-2 py-1 bg-primary-container/10 text-primary text-xs font-bold rounded">94.2%</span>
+</div>
+</div>
+<!-- Fact Node -->
+<div class="bg-surface-container-high relative overflow-hidden p-6 rounded-lg ml-[10%] transition-colors hover:bg-surface-bright group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-primary">Technical Fact</span>
+</div>
+<span class="text-[10px] text-outline font-label">CONFIDENCE: 99%</span>
+</div>
+<h3 class="font-headline text-lg font-bold mb-3">Kyber-768 standard compatibility verified.</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Current load balancers support the necessary packet size increases for Kyber-768. Hardware acceleration available on 85% of current fleet nodes (Gen 4+).</p>
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest px-3 py-2 rounded flex items-center gap-2">
+<span class="text-[10px] font-label text-outline">Latency Impact</span>
+<span class="text-xs font-bold text-error">+4.2ms</span>
+</div>
+<div class="bg-surface-container-lowest px-3 py-2 rounded flex items-center gap-2">
+<span class="text-[10px] font-label text-outline">Entropy Pool</span>
+<span class="text-xs font-bold text-primary">Valid</span>
+</div>
+</div>
+</div>
+<!-- Risk Node -->
+<div class="bg-surface-container-high relative overflow-hidden p-6 rounded-lg ml-[10%] transition-colors hover:bg-surface-bright group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-tertiary">Operational Risk</span>
+</div>
+<span class="text-[10px] text-outline font-label">CONFIDENCE: 72%</span>
+</div>
+<h3 class="font-headline text-lg font-bold mb-3">Potential legacy client lockout.</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Approximately 1,200 legacy API consumers are using outdated TLS stacks that may not support the hybrid-classic-quantum handshake. Mitigation requires dual-stack maintenance for 12 months.</p>
+</div>
+<!-- Pro Node -->
+<div class="bg-surface-container-high relative overflow-hidden p-6 rounded-lg ml-[10%] transition-colors hover:bg-surface-bright group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-secondary">Strategic Advantage</span>
+</div>
+<span class="text-[10px] text-outline font-label">CONFIDENCE: 88%</span>
+</div>
+<h3 class="font-headline text-lg font-bold mb-3">Future-proofing against "Harvest Now" attacks.</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Transitioning now secures current data against future decryption once CRQC (Cryptographically Relevant Quantum Computers) become available in 5-10 years.</p>
+</div>
+<!-- Provenance & Sources -->
+<section class="mt-20 ml-[10%]">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline text-xl font-bold">Provenance Data</h2>
+<div class="h-px bg-surface-container-highest flex-1"></div>
+</div>
+<div class="space-y-4">
+<!-- Source Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex gap-6">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 bg-surface-container-high rounded flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">description</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-label text-outline bg-surface-container-highest px-2 py-0.5 rounded">NIST REPORT #8413</span>
+<span class="text-[10px] font-label text-outline">OCT 12, 2023</span>
+</div>
+<h4 class="font-bold text-sm mb-2 text-on-surface">Standardization of Post-Quantum Cryptographic Algorithms</h4>
+<p class="text-xs text-on-surface-variant italic mb-4 leading-relaxed">"...FIPS 203 specifies the Module-Lattice-Based Key-Encapsulation Mechanism, derived from the CRYSTALS-Kyber submission..."</p>
+<a class="text-[10px] font-bold text-primary flex items-center gap-1 hover:underline" href="#">
+                                    VIEW FULL DOCUMENT <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Source Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex gap-6">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 bg-surface-container-high rounded flex items-center justify-center text-[#9fb5e7]">
+<span class="material-symbols-outlined">forum</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-label text-outline bg-surface-container-highest px-2 py-0.5 rounded">SLACK #INFRA-DEVOPS</span>
+<span class="text-[10px] font-label text-outline">3 DAYS AGO</span>
+</div>
+<h4 class="font-bold text-sm mb-2 text-on-surface">Thread: Gen-4 hardware capacity audit</h4>
+<p class="text-xs text-on-surface-variant italic mb-4 leading-relaxed">"Confirming 85% of our current nodes have the AVX2 support needed to handle Kyber-768 without significant cycles..."</p>
+<a class="text-[10px] font-bold text-primary flex items-center gap-1 hover:underline" href="#">
+                                    VIEW SLACK THREAD <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</section>
+<!-- Sidebar Info / Timeline -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Decision Timeline -->
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-headline text-sm font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+                        Evolution Timeline
+                    </h3>
+<div class="relative space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-outline-variant">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface-container-low"></div>
+<div class="text-[10px] font-label text-outline mb-1">MAR 14, 2024 • 14:20</div>
+<div class="text-xs font-bold text-on-surface">Final Recommendation Reached</div>
+<div class="text-[10px] text-on-surface-variant">System unified all nodes into a deployment stance.</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 bg-outline-variant rounded-full border-4 border-surface-container-low"></div>
+<div class="text-[10px] font-label text-outline mb-1">MAR 12, 2024 • 09:15</div>
+<div class="text-xs font-bold text-on-surface">Risk Level Escalated</div>
+<div class="text-[10px] text-on-surface-variant">Legacy client audit triggered a shift in deployment timeline.</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 bg-outline-variant rounded-full border-4 border-surface-container-low"></div>
+<div class="text-[10px] font-label text-outline mb-1">MAR 10, 2024 • 18:45</div>
+<div class="text-xs font-bold text-on-surface">Simulation Started</div>
+<div class="text-[10px] text-on-surface-variant">Monte Carlo simulation of global packet latency initiated.</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 bg-outline-variant rounded-full border-4 border-surface-container-low"></div>
+<div class="text-[10px] font-label text-outline mb-1">MAR 08, 2024 • 11:00</div>
+<div class="text-xs font-bold text-on-surface">Initial Query</div>
+<div class="text-[10px] text-on-surface-variant">"Assess feasibility of PQC implementation."</div>
+</div>
+</div>
+</div>
+<!-- Meta Info -->
+<div class="space-y-4">
+<div class="bg-surface-container-highest/30 p-4 rounded-lg flex items-center justify-between">
+<span class="text-[10px] font-label text-outline uppercase tracking-widest">Model Engine</span>
+<span class="text-xs font-bold text-primary">Obsidian-7b-v4</span>
+</div>
+<div class="bg-surface-container-highest/30 p-4 rounded-lg flex items-center justify-between">
+<span class="text-[10px] font-label text-outline uppercase tracking-widest">Analysis Cost</span>
+<span class="text-xs font-bold text-on-surface">$12.42</span>
+</div>
+<div class="bg-surface-container-highest/30 p-4 rounded-lg flex items-center justify-between">
+<span class="text-[10px] font-label text-outline uppercase tracking-widest">Auth Protocol</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-success-equivalent" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-xs font-bold text-on-surface">Level 4</span>
+</div>
+</div>
+</div>
+<!-- Related Nodes -->
+<div class="pt-4">
+<h3 class="text-[10px] font-label text-outline uppercase tracking-[0.2em] mb-4">Related Intelligence</h3>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low border-l-2 border-primary-container/30 hover:border-primary-container cursor-pointer transition-all">
+<div class="text-xs font-bold mb-1">Gen-4 Hardware Audit</div>
+<div class="text-[10px] text-outline">Entity: Infrastructure Asset Group</div>
+</div>
+<div class="p-3 bg-surface-container-low border-l-2 border-primary-container/30 hover:border-primary-container cursor-pointer transition-all">
+<div class="text-xs font-bold mb-1">Quantum-Threat Vector Map</div>
+<div class="text-[10px] text-outline">Entity: Cybersecurity Matrix</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Utility Bar (Glassmorphism) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 glass-panel border border-outline-variant/20 px-4 py-2 rounded-full flex items-center gap-6 z-50">
+<button class="flex items-center gap-2 text-xs font-bold text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">share</span>
+            EXPORT DOSSIER
+        </button>
+<div class="w-px h-4 bg-outline-variant"></div>
+<button class="flex items-center gap-2 text-xs font-bold text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">print</span>
+            GENERATE PDF
+        </button>
+<div class="w-px h-4 bg-outline-variant"></div>
+<button class="flex items-center gap-2 text-xs font-bold text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">history_edu</span>
+            AUDIT LOG
+        </button>
+</div>
+</body></html>

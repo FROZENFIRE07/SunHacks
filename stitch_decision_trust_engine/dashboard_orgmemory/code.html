@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrgMemory - Forensic Intel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4d8eff",
+                    "background": "#131315",
+                    "inverse-surface": "#e5e1e4",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#424754",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-container": "#00285d",
+                    "on-secondary-fixed": "#001a42",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#9fb5e7",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-secondary-fixed-variant": "#304671",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#311400",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-tertiary-container": "#461f00",
+                    "on-background": "#e5e1e4",
+                    "error-container": "#93000a",
+                    "outline": "#8c909f",
+                    "inverse-on-surface": "#313032",
+                    "primary": "#adc6ff",
+                    "on-secondary": "#182f59",
+                    "on-surface-variant": "#c2c6d6",
+                    "surface-container-lowest": "#0e0e10",
+                    "tertiary-fixed": "#ffdcc6",
+                    "secondary": "#b1c6f9",
+                    "surface-bright": "#39393b",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-container-highest": "#353437",
+                    "on-tertiary": "#502400",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-surface": "#e5e1e4",
+                    "surface-dim": "#131315",
+                    "tertiary": "#ffb786",
+                    "on-primary": "#002e6a",
+                    "on-primary-fixed-variant": "#004395",
+                    "surface-tint": "#adc6ff",
+                    "tertiary-container": "#df7412",
+                    "secondary-fixed-dim": "#b1c6f9",
+                    "surface-container-low": "#1c1b1d",
+                    "surface": "#131315",
+                    "on-error": "#690005",
+                    "inverse-primary": "#005ac2",
+                    "surface-container": "#201f22",
+                    "surface-variant": "#353437",
+                    "on-primary-fixed": "#001a42",
+                    "secondary-container": "#304671"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131315;
+            color: #e5e1e4;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#131315] flex justify-between items-center h-16 px-6 w-full max-w-full font-manrope tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold bg-gradient-to-r from-[#adc6ff] to-[#4d8eff] bg-clip-text text-transparent">OrgMemory</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1" href="#">Intelligence</a>
+<a class="text-[#e5e1e4] opacity-70 hover:bg-[#39393b] transition-colors duration-200 px-2 py-1 rounded" href="#">Decisions</a>
+<a class="text-[#e5e1e4] opacity-70 hover:bg-[#39393b] transition-colors duration-200 px-2 py-1 rounded" href="#">Provenance</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-sm text-green-400" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Slack Active</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-sm text-blue-400" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Gmail Synced</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img alt="User profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs4S3cNIeFGn8_oEQs6SaQKjMoV7TW8ulwsrNwEIFdGhTmuMGZso8_8m9qs4u2jBbHXaiUOe8LYVLhU_OigKnDllMRnEfkueb-D5grNMITZVXz7T9C6iilnsL4bbvlKyYyJ5nZtm3rmugY_sxbftUIO1S2Weql6elWTeIyEUAjmxDqIt7_HPJvdvBMC3YMRghxy8jpSOMqtxIj5B7U3Cq29mOn3htxSPc_-g87sdMjlDK_1CCXfxIbrL-LEEuV6m3Tnif_VOKwNc4"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#1c1b1d] flex flex-col py-6 border-r border-transparent shadow-[40px_0_40px_rgba(53,52,55,0.06)] font-inter text-sm font-medium">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">psychology</span>
+</div>
+<div>
+<h2 class="font-manrope font-bold text-[#e5e1e4] leading-tight">Forensic Intel</h2>
+<p class="text-[10px] text-primary uppercase tracking-widest opacity-60">Deep-Obsidian Protocol</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-[#adc6ff] font-semibold border-l-4 border-[#adc6ff] pl-4 py-2 bg-surface-bright/5 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>Intelligence</span>
+</div>
+</div>
+<div class="text-[#e5e1e4] opacity-50 pl-5 py-2 hover:bg-[#2a2a2c] hover:opacity-100 transition-all duration-300 ease-in-out cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span>Decisions</span>
+</div>
+</div>
+<div class="text-[#e5e1e4] opacity-50 pl-5 py-2 hover:bg-[#2a2a2c] hover:opacity-100 transition-all duration-300 ease-in-out cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Provenance</span>
+</div>
+</div>
+<div class="text-[#e5e1e4] opacity-50 pl-5 py-2 hover:bg-[#2a2a2c] hover:opacity-100 transition-all duration-300 ease-in-out cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Audit Trail</span>
+</div>
+</div>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-bold rounded-md flex items-center justify-center gap-2 scale-95 active:opacity-80 transition-transform">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Analysis
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 min-h-screen bg-surface flex flex-col items-center">
+<div class="w-full max-w-5xl pl-[10%]">
+<!-- Conversation Thread -->
+<div class="space-y-12 mb-32">
+<!-- User Prompt -->
+<div class="flex flex-col items-start space-y-2">
+<span class="text-[0.6875rem] font-label uppercase tracking-[0.1em] text-outline">User Query • 10:42 AM</span>
+<h3 class="text-lg font-headline font-semibold text-on-surface">Why did we decide to migrate our production infrastructure to AWS instead of staying with our on-premise data center?</h3>
+</div>
+<!-- AI Response: The Forensic Dossier -->
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- ANSWER BLOCK -->
+<section class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-primary-container/20 text-primary px-3 py-1 rounded-full text-xs font-bold tracking-tight">HIGH CONFIDENCE (98%)</span>
+</div>
+<h1 class="text-2xl font-headline font-bold text-primary mb-4 leading-snug">
+                            The migration to AWS was ratified on August 14th to solve critical scaling bottlenecks identified during the Q3 traffic surge.
+                        </h1>
+<p class="text-on-surface-variant leading-relaxed max-w-3xl">
+                            The decision was primarily driven by the inability of the existing on-premise hardware to handle concurrent user spikes without a 40% increase in latency. AWS provided the necessary elastic scaling and managed RDS services required for our next growth phase.
+                        </p>
+</section>
+<!-- REASONING SECTION (Bento Grid Style) -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-label uppercase tracking-widest text-outline">Reasoning Logic &amp; Trade-offs</h2>
+<span class="h-[2px] bg-surface-container-highest flex-1 mx-6"></span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Pro Node -->
+<div class="bg-surface-container-high p-6 rounded relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-green-500/50"></div>
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-green-400" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-bold text-sm text-on-surface">Pro: Scalability</span>
+</div>
+<p class="text-sm text-on-surface-variant">Immediate access to Auto-scaling groups reduced deployment time for new regions from weeks to minutes.</p>
+</div>
+<!-- Con Node -->
+<div class="bg-surface-container-high p-6 rounded relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error/50"></div>
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="font-bold text-sm text-on-surface">Con: Operational Cost</span>
+</div>
+<p class="text-sm text-on-surface-variant">Projected 15% increase in monthly OpEx compared to amortized hardware costs over 3 years.</p>
+</div>
+<!-- Fact Node -->
+<div class="bg-surface-container-high p-6 rounded relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary/50"></div>
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-bold text-sm text-on-surface">Fact: Technical Debt</span>
+</div>
+<p class="text-sm text-on-surface-variant">Current on-premise RAID controller is end-of-life and would require $200k in immediate replacement parts.</p>
+</div>
+<!-- Risk Node -->
+<div class="bg-surface-container-high p-6 rounded relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary/50"></div>
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-bold text-sm text-on-surface">Risk: Data Residency</span>
+</div>
+<p class="text-sm text-on-surface-variant">Compliance team noted potential GDPR concerns for the Frankfurt cluster; mitigation plan in place.</p>
+</div>
+</div>
+</section>
+<!-- PROVENANCE SECTION -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-label uppercase tracking-widest text-outline">Provenance / Sources</h2>
+<span class="h-[2px] bg-surface-container-highest flex-1 mx-6"></span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Source Card: Slack -->
+<div class="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10 flex gap-6 group hover:bg-surface-bright transition-all duration-300">
+<div class="w-12 h-12 shrink-0 rounded bg-[#4a154b] flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-on-surface">Slack #engineering-leads</h4>
+<span class="text-[10px] text-outline font-label uppercase">Aug 12, 14:22</span>
+</div>
+<p class="text-sm text-on-surface-variant italic mb-4">"...if we don't move to RDS by next month, the database clusters will fail during the Labor Day sale. The current latency is already at 300ms."</p>
+<div class="flex items-center gap-4">
+<span class="text-xs text-primary font-bold">@sarah_cto</span>
+<button class="ml-auto text-[10px] uppercase tracking-widest text-primary hover:underline">View Original</button>
+</div>
+</div>
+</div>
+<!-- Source Card: Gmail -->
+<div class="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10 flex gap-6 group hover:bg-surface-bright transition-all duration-300">
+<div class="w-12 h-12 shrink-0 rounded bg-[#ea4335] flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-on-surface">Subject: AWS Migration Proposal Final</h4>
+<span class="text-[10px] text-outline font-label uppercase">Aug 14, 09:15</span>
+</div>
+<p class="text-sm text-on-surface-variant italic mb-4">"The cost-benefit analysis favors the move. Attached is the 18-month projection showing a 22% ROI through reduced maintenance hours."</p>
+<div class="flex items-center gap-4">
+<span class="text-xs text-primary font-bold">finance-ops@orgmemory.com</span>
+<button class="ml-auto text-[10px] uppercase tracking-widest text-primary hover:underline">View Original</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Sticky Search Input Area -->
+<div class="fixed bottom-0 left-64 right-0 p-8 flex justify-center bg-gradient-to-t from-background via-background to-transparent pt-16">
+<div class="w-full max-w-3xl relative">
+<div class="absolute inset-0 bg-surface-container-high/60 backdrop-blur-2xl rounded-xl -z-10"></div>
+<div class="flex items-center gap-4 px-6 py-4 bg-surface-container-highest/30 rounded-xl border-b border-outline-variant/20">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline/50" placeholder="Ask anything about our decisions..." type="text"/>
+<button class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+<div class="flex justify-center gap-6 mt-4">
+<span class="text-[10px] text-outline font-label uppercase tracking-widest">Suggested: "Recent AWS costs"</span>
+<span class="text-[10px] text-outline font-label uppercase tracking-widest">"Who approved the UI update?"</span>
+<span class="text-[10px] text-outline font-label uppercase tracking-widest">"Show hire logs"</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action for Detail (Contextual) -->
+<!-- Suppressed on Dashboard as per Filter Rules -->
+</body></html>

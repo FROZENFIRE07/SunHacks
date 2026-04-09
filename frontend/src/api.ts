@@ -2,13 +2,10 @@
 // API Client — connects to OMRE backend
 // ============================================================
 
-import type { QueryResponse, DecisionSummary, IngestResponse } from './types';
+import type { QueryResponse, DecisionSummary } from './types';
 
 const API_BASE = '/api';
 
-/**
- * Submit a natural language query to the QueryAgent.
- */
 export async function submitQuery(queryText: string): Promise<QueryResponse> {
   const res = await fetch(`${API_BASE}/query`, {
     method: 'POST',
@@ -22,13 +19,10 @@ export async function submitQuery(queryText: string): Promise<QueryResponse> {
   return res.json();
 }
 
-/**
- * Ingest raw text through the extraction pipeline.
- */
 export async function ingestText(
   rawText: string,
   sourceType: 'slack' | 'gmail'
-): Promise<IngestResponse> {
+): Promise<{ success: boolean; decisionId: string; title: string }> {
   const res = await fetch(`${API_BASE}/ingest`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -41,9 +35,6 @@ export async function ingestText(
   return res.json();
 }
 
-/**
- * Fetch list of recent decisions for sidebar.
- */
 export async function fetchDecisions(): Promise<DecisionSummary[]> {
   const res = await fetch(`${API_BASE}/decisions`);
   if (!res.ok) {

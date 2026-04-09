@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrgMemory | The Forensic Memory for Your Organization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0e0e10",
+                        "on-tertiary-container": "#461f00",
+                        "on-primary-fixed": "#001a42",
+                        "surface-dim": "#131315",
+                        "secondary": "#b1c6f9",
+                        "on-secondary": "#182f59",
+                        "surface": "#131315",
+                        "surface-container": "#201f22",
+                        "primary": "#adc6ff",
+                        "on-tertiary-fixed": "#311400",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-secondary-fixed-variant": "#304671",
+                        "inverse-surface": "#e5e1e4",
+                        "inverse-on-surface": "#313032",
+                        "surface-bright": "#39393b",
+                        "tertiary": "#ffb786",
+                        "surface-container-low": "#1c1b1d",
+                        "surface-container-high": "#2a2a2c",
+                        "on-secondary-fixed": "#001a42",
+                        "inverse-primary": "#005ac2",
+                        "surface-variant": "#353437",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary-container": "#4d8eff",
+                        "error-container": "#93000a",
+                        "outline": "#8c909f",
+                        "tertiary-fixed": "#ffdcc6",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "tertiary-container": "#df7412",
+                        "on-primary-container": "#00285d",
+                        "on-tertiary": "#502400",
+                        "surface-tint": "#adc6ff",
+                        "error": "#ffb4ab",
+                        "on-background": "#e5e1e4",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "background": "#131315",
+                        "on-surface": "#e5e1e4",
+                        "on-primary": "#002e6a",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-container": "#9fb5e7",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#b1c6f9",
+                        "surface-container-highest": "#353437",
+                        "outline-variant": "#424754",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-container": "#304671",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(19, 19, 21, 0.6);
+            backdrop-filter: blur(24px);
+        }
+        .obsidian-glow {
+            background: linear-gradient(135deg, #adc6ff 0%, #4d8eff 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131315]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(53,52,55,0.06)]">
+<div class="max-w-7xl mx-auto flex items-center justify-between px-8 py-4">
+<div class="text-xl font-bold tracking-tighter text-[#e5e1e4] font-headline">OrgMemory</div>
+<div class="hidden md:flex items-center gap-8 font-headline font-medium text-sm tracking-tight">
+<a class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1" href="#">Product</a>
+<a class="text-[#e5e1e4]/70 hover:text-[#adc6ff] transition-colors duration-300" href="#">Features</a>
+<a class="text-[#e5e1e4]/70 hover:text-[#adc6ff] transition-colors duration-300" href="#">Integrations</a>
+<a class="text-[#e5e1e4]/70 hover:text-[#adc6ff] transition-colors duration-300" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4 font-headline font-medium text-sm tracking-tight">
+<button class="text-[#e5e1e4]/70 hover:text-[#adc6ff] transition-colors duration-300 scale-95 active:scale-90 transition-transform">Login</button>
+<button class="bg-[#adc6ff] text-[#00285d] px-5 py-2 rounded-lg font-bold hover:brightness-110 scale-95 active:scale-90 transition-transform">Get Started</button>
+</div>
+</div>
+<div class="bg-[#1c1b1d] h-[2px] w-[40%] mx-auto mt-[-2px]"></div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative px-8 py-24 md:py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 ml-[5%]">
+<span class="font-label text-sm uppercase tracking-[0.2em] text-primary mb-6 block">Organizational Intelligence</span>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-tight mb-8">
+                        The Forensic Memory for Your Organization
+                    </h1>
+<p class="font-body text-lg text-on-surface-variant max-w-xl mb-10 leading-relaxed">
+                        Stop guessing why decisions were made. Capture organizational intelligence from Slack and Gmail with full reasoning and provenance.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="obsidian-glow text-on-primary-container px-8 py-4 rounded-lg font-headline font-bold text-lg shadow-xl hover:brightness-110 transition-all">
+                            Start Your Audit
+                        </button>
+<button class="bg-surface-container-highest text-on-surface px-8 py-4 rounded-lg font-headline font-bold text-lg hover:bg-surface-bright transition-all">
+                            View Demo
+                        </button>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative">
+<div class="aspect-square rounded-full bg-primary/10 absolute -top-12 -right-12 blur-3xl"></div>
+<div class="relative bg-surface-container-low rounded-xl p-6 shadow-2xl border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<img class="rounded-lg opacity-80 mix-blend-screen grayscale contrast-125" data-alt="Modern dark UI dashboard interface with data visualizations and clean geometric lines on a deep black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxGktuxRw2hIU0-Yj472TdQPuu3RuerjczMGgbmnIhXafpf3xOBYFtAy2MWBwaYOsjxuzj4jvqNELZalEby5a4C04j-p7BtCC1x1X5foZ1MWkiDEJP8ULWUWnemgf8FpQJkzv55hQUg-8PzIv8KlHhC30QGjeSWMG9wxH_LBCoofIteIJ8S9_Blntd8r82J1MvZrMoD5D-xgErtxMhDjMRhzfcZFrPelM5Mg1X3-_K05Ng_8xF6HG2b-0HUdSSMA2Lk9JEcoRAXYY"/>
+<div class="absolute -bottom-8 -left-8 bg-surface-container-high p-6 rounded-xl shadow-2xl max-w-xs border border-outline-variant/15">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+<span class="font-label text-[0.6875rem] uppercase tracking-wider text-primary">High Confidence Response</span>
+</div>
+<p class="font-body text-sm text-on-surface">"The Q4 budget pivot was triggered by the acquisition of data-lake nodes on Oct 14th."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Section: Pillars -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-16 ml-[5%]">
+<h2 class="font-headline text-3xl font-bold tracking-tight text-primary mb-4">Core Forensic Pillars</h2>
+<p class="text-on-surface-variant max-w-2xl font-body">Our system treats corporate history as a verifiable data stream, not a collection of memories.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Pillar 1: Direct Answers -->
+<div class="bg-surface p-8 rounded-xl relative overflow-hidden group hover:bg-surface-bright transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="query_stats">query_stats</span>
+<h3 class="font-headline text-xl font-bold mb-4 text-on-surface">Direct Answers</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                            No more digging. Get high-confidence responses synthesized directly from cross-platform communication channels.
+                        </p>
+<div class="mt-8 flex gap-2">
+<span class="px-2 py-1 bg-primary-container/20 text-primary font-label text-[0.6rem] rounded-full">CONFIDENCE: 98%</span>
+</div>
+</div>
+<!-- Pillar 2: Deep Reasoning -->
+<div class="bg-surface p-8 rounded-xl relative overflow-hidden group hover:bg-surface-bright transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<span class="material-symbols-outlined text-4xl text-tertiary mb-6" data-icon="account_tree">account_tree</span>
+<h3 class="font-headline text-xl font-bold mb-4 text-on-surface">Deep Reasoning</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                            Every conclusion is accompanied by a step-by-step logic breakdown. See the path the AI took to arrive at the fact.
+                        </p>
+<div class="mt-8 flex gap-2">
+<span class="px-2 py-1 bg-tertiary/20 text-tertiary font-label text-[0.6rem] rounded-full">REASONING ENGINE V4</span>
+</div>
+</div>
+<!-- Pillar 3: Verifiable Provenance -->
+<div class="bg-surface p-8 rounded-xl relative overflow-hidden group hover:bg-surface-bright transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<span class="material-symbols-outlined text-4xl text-secondary mb-6" data-icon="link">link</span>
+<h3 class="font-headline text-xl font-bold mb-4 text-on-surface">Verifiable Provenance</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                            True forensic auditability. Direct links to original Slack threads and Gmail sources to verify every single claim.
+                        </p>
+<div class="mt-8 flex gap-2">
+<span class="px-2 py-1 bg-secondary-container text-secondary font-label text-[0.6rem] rounded-full">SOURCE VERIFIED</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reasoning Breakdown Example (Asymmetric) -->
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row gap-16">
+<div class="w-full md:w-5/12 ml-[5%]">
+<h2 class="font-headline text-4xl font-extrabold tracking-tight mb-6">Expose the "Why" behind the "What"</h2>
+<p class="text-on-surface-variant leading-relaxed mb-8">
+                        Traditional search gives you documents. OrgMemory gives you the logic. We reconstruct the decision-making timeline so new leaders and auditors can step into the context instantly.
+                    </p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle">check_circle</span>
+<div>
+<h4 class="font-bold text-on-surface">Audit-Ready Timelines</h4>
+<p class="text-sm text-on-surface-variant">Reconstruct specific project pivots across months of chat logs.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle">check_circle</span>
+<div>
+<h4 class="font-bold text-on-surface">Knowledge Retainment</h4>
+<p class="text-sm text-on-surface-variant">Capture wisdom from departing team members automatically.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="w-full md:w-6/12 bg-surface-container-high rounded-2xl p-10 border border-outline-variant/10 shadow-2xl">
+<div class="space-y-6">
+<div class="flex items-center gap-4 border-b border-outline-variant/10 pb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+</div>
+<span class="font-headline font-bold text-lg">Reasoning Trace #8812</span>
+</div>
+<div class="relative pl-6 py-2">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-outline-variant"></div>
+<div class="mb-4">
+<span class="font-label text-[0.6875rem] text-primary tracking-widest uppercase">Step 1: Data Retrieval</span>
+<p class="text-sm text-on-surface-variant mt-1">Accessed #engineering-leads Slack archive (March - May 2023)</p>
+</div>
+<div class="mb-4">
+<span class="font-label text-[0.6875rem] text-primary tracking-widest uppercase">Step 2: Conflict Resolution</span>
+<p class="text-sm text-on-surface-variant mt-1">Cross-referenced CTO email with Product Roadmap doc v2.1</p>
+</div>
+<div>
+<span class="font-label text-[0.6875rem] text-primary tracking-widest uppercase">Step 3: Synthesis</span>
+<p class="text-on-surface font-medium mt-1 italic">"The decision to delay the API launch was primarily due to infrastructure latency discovered during the load test on April 12th."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Integrations Section -->
+<section class="py-24 bg-surface-container-lowest relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 text-center">
+<h2 class="font-headline text-2xl font-bold mb-12 text-on-surface-variant uppercase tracking-[0.3em]">Seamless Intelligence Pipeline</h2>
+<div class="flex flex-wrap justify-center items-center gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-contain" data-alt="Official Slack logo minimalist vector style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2ip0hdSJaV0uuSNTDJr9zNS-HPUKsUc9w1632T3lXDXbe7pcWCeXTkGyWZY_TkmPozLN1b0EdCxo7BkPOW8-7ALmXJGtTjUBfkKZz3SOVOJt5GE3cRn_ZaJISQ9aDKQaouOtTLQcWDzjeB3FREnT7wCypAEBk0ZCs726-dp4V-bKsuTx8Rcf21nBV79zuphPXXj4S07lWayP5y9TabwQUYp2cmWQKswOAgvoSgOU_7cGAAB19rZaFTz5vlWKbmRFvIAb_dqAUbmg"/>
+<span class="font-headline text-2xl font-bold tracking-tighter">Slack</span>
+</div>
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-contain" data-alt="Official Gmail logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrgo2kJO5NEmGUex6pEuykClDgYtpm8yfPNjys53eK29lKfNhQs-Xr805eSr-yaJ7vAmkBySrQanJ9KiHRyXAvyAWvaUkdymjcSQkXUdDi33CX-qZ4KP1M03xqGHGoBHI4-YvIb7x5YoISk2v4lFaH040cnG680V1fXcY556zM6CKu4kilMRcAquBRS29qf2GOXey2ZIxsoLIt5ngCJffR7937vKD93Fx62TASxXPg9zd58CBOoHHrJ5NiwyuZn4LPb-n-GFZl8eE"/>
+<span class="font-headline text-2xl font-bold tracking-tighter">Gmail</span>
+</div>
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-contain" data-alt="Google Drive logo colorful geometric shape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_qUJuryh6LKobwswOc2xAhJ2uv-1esl3FuiRKRqaf4yxJfE3vGRuBHKuIbtnT2F3Q2pZIwqHeLbmbYI2P0UVtIyF5QQD2nsTtuNYEWsohte_P5wJgEZGyoAP3h-KdsRMx2TMIK5w3ka3taInzscowpJXek-IeGBW6V1qZFsCOg1CvOYSp5pTrIgkWxg0rgw2ZY3LpXSi2qDNHR7Z--mj2ZBr1AaSOiFV6CfEK-aWA1iFzBFQnQ_q1_6NGbO9fH_QN4rSLieHud1c"/>
+<span class="font-headline text-2xl font-bold tracking-tighter">Google Workspace</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Section -->
+<section class="py-32 px-8">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold mb-8">Forensic precision, by design.</h2>
+<p class="text-on-surface-variant text-lg mb-12">
+                    Every byte of data is encrypted with enterprise-grade keys. We provide full audit logs for every query made, ensuring that organizational intelligence is accessed responsibly.
+                </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="p-6 bg-surface-container rounded-xl">
+<span class="block text-primary font-headline text-2xl font-bold mb-1">AES-256</span>
+<span class="font-label text-[0.6rem] text-on-surface-variant tracking-widest uppercase">Encryption</span>
+</div>
+<div class="p-6 bg-surface-container rounded-xl">
+<span class="block text-primary font-headline text-2xl font-bold mb-1">SOC-2</span>
+<span class="font-label text-[0.6rem] text-on-surface-variant tracking-widest uppercase">Compliance</span>
+</div>
+<div class="p-6 bg-surface-container rounded-xl">
+<span class="block text-primary font-headline text-2xl font-bold mb-1">100%</span>
+<span class="font-label text-[0.6rem] text-on-surface-variant tracking-widest uppercase">Audit Trail</span>
+</div>
+<div class="p-6 bg-surface-container rounded-xl">
+<span class="block text-primary font-headline text-2xl font-bold mb-1">GDPR</span>
+<span class="font-label text-[0.6rem] text-on-surface-variant tracking-widest uppercase">Ready</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-8">
+<div class="max-w-7xl mx-auto obsidian-glow rounded-3xl p-12 md:p-24 text-center relative overflow-hidden shadow-2xl">
+<div class="relative z-10">
+<h2 class="font-headline text-4xl md:text-6xl font-black text-on-primary-container mb-8 tracking-tighter leading-none">
+                        End the era of corporate amnesia.
+                    </h2>
+<p class="text-on-primary-container/80 text-xl max-w-2xl mx-auto mb-10 font-medium">
+                        Join 200+ organizations building a resilient, verifiable history of their most critical decisions.
+                    </p>
+<button class="bg-surface-container-lowest text-on-surface px-10 py-5 rounded-xl font-headline font-extrabold text-xl hover:scale-105 active:scale-95 transition-all shadow-xl">
+                        Start Your Free Audit
+                    </button>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-on-primary-container/20 rounded-full blur-3xl"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#1c1b1d] bg-[#131315]">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center py-12 px-8">
+<div class="mb-8 md:mb-0">
+<div class="text-lg font-black text-[#e5e1e4] font-headline mb-4">OrgMemory</div>
+<p class="font-body text-xs uppercase tracking-[0.05em] text-[#e5e1e4]/50">© 2024 OrgMemory. Built for forensic precision.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 font-['Inter'] text-xs uppercase tracking-[0.05em]">
+<a class="text-[#e5e1e4]/50 hover:text-white transition-opacity" href="#">Privacy Policy</a>
+<a class="text-[#e5e1e4]/50 hover:text-white transition-opacity" href="#">Terms of Service</a>
+<a class="text-[#e5e1e4]/50 hover:text-white transition-opacity" href="#">Security</a>
+<a class="text-[#e5e1e4]/50 hover:text-white transition-opacity" href="#">Audit Logs</a>
+</div>
+<div class="mt-8 md:mt-0 flex gap-4">
+<span class="material-symbols-outlined text-[#adc6ff] cursor-pointer hover:text-white transition-colors" data-icon="rss_feed">rss_feed</span>
+<span class="material-symbols-outlined text-[#adc6ff] cursor-pointer hover:text-white transition-colors" data-icon="language">language</span>
+</div>
+</div>
+</footer>
+</body></html>

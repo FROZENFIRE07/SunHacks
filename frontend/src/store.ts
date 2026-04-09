@@ -3,35 +3,79 @@
 // ============================================================
 
 import { create } from 'zustand';
-import type { ChatMessage, DecisionSummary, QueryResponse } from './types';
-import { submitQuery, fetchDecisions, ingestText } from './api';
+import type { ChatMessage, DecisionSummary, AppView, DecisionDetail, GraphNode } from './types';
+import { MOCK_DECISIONS, MOCK_QUERY_RESPONSE, MOCK_DECISION_DETAIL } from './mockData';
 
 interface AppState {
+  // Auth
+  isAuthenticated: boolean;
+  userEmail: string;
+
+  // Navigation
+  currentView: AppView;
+  selectedDecisionId: string | null;
+  selectedDecisionDetail: DecisionDetail | null;
+
+  // Graph
+  selectedGraphNode: GraphNode | null;
+  graphPanelOpen: boolean;
+
   // Chat state
   messages: ChatMessage[];
-  isLoading: boolean;
+  loading: boolean;
 
   // Decisions sidebar
   decisions: DecisionSummary[];
-  decisionsLoading: boolean;
-
-  // Ingest modal
-  ingestModalOpen: boolean;
 
   // Actions
+  login: (email: string, password: string) => void;
+  demoLogin: () => void;
+  logout: () => void;
+  navigateTo: (view: AppView, decisionId?: string) => void;
   sendQuery: (queryText: string) => Promise<void>;
-  loadDecisions: () => Promise<void>;
-  ingest: (rawText: string, sourceType: 'slack' | 'gmail') => Promise<{ success: boolean; title?: string; error?: string }>;
-  setIngestModalOpen: (open: boolean) => void;
-  setExampleQuery: (query: string) => void;
+  selectGraphNode: (node: GraphNode | null) => void;
+  closeGraphPanel: () => void;
 }
 
-export const useStore = create<AppState>((set, get) => ({
+export const useStore = create<AppState>((set) => ({
+  isAuthenticated: false,
+  userEmail: '',
+  currentView: 'login',
+  selectedDecisionId: null,
+  selectedDecisionDetail: null,
+  selectedGraphNode: null,
+  graphPanelOpen: false,
   messages: [],
-  isLoading: false,
+  loading: false,
   decisions: [],
-  decisionsLoading: false,
-  ingestModalOpen: false,
+
+  login: (email: string, _password: string) => {
+    set({ isAuthenticated: true, userEmail: email, currentView: 'dashboard', decisions: MOCK_DECISIONS });
+  },
+
+  demoLogin: () => {
+    set({ isAuthenticated: true, userEmail: 'demo@orgmemory.ai', currentView: 'dashboard', decisions: MOCK_DECISIONS });
+  },
+
+  logout: () => {
+    set({ isAuthenticated: false, userEmail: '', currentView: 'login', messages: [], decisions: [], selectedDecisionDetail: null, selectedGraphNode: null, graphPanelOpen: false });
+  },
+
+  navigateTo: (view: AppView, decisionId?: string) => {
+    if (view === 'detail' && decisionId) {
+      set({ currentView: 'detail', selectedDecisionId: decisionId, selectedDecisionDetail: MOCK_DECISION_DETAIL, graphPanelOpen: false, selectedGraphNode: null });
+    } else {
+      set({ currentView: view, selectedDecisionDetail: null, graphPanelOpen: false, selectedGraphNode: null });
+    }
+  },
+
+  selectGraphNode: (node: GraphNode | null) => {
+    set({ selectedGraphNode: node, graphPanelOpen: !!node });
+  },
+
+  closeGraphPanel: () => {
+    set({ selectedGraphNode: null, graphPanelOpen: false });
+  },
 
   sendQuery: async (queryText: string) => {
     const userMsg: ChatMessage = {
@@ -43,64 +87,22 @@ export const useStore = create<AppState>((set, get) => ({
 
     set((state) => ({
       messages: [...state.messages, userMsg],
-      isLoading: true,
+      loading: true,
     }));
 
-    try {
-      const response: QueryResponse = await submitQuery(queryText);
+    await new Promise((r) => setTimeout(r, 1800));
 
-      const aiMsg: ChatMessage = {
-        id: `ai-${Date.now()}`,
-        role: 'assistant',
-        content: response.answer,
-        queryResponse: response,
-        timestamp: new Date().toISOString(),
-      };
+    const aiMsg: ChatMessage = {
+      id: `ai-${Date.now()}`,
+      role: 'assistant',
+      content: MOCK_QUERY_RESPONSE.answer,
+      response: MOCK_QUERY_RESPONSE,
+      timestamp: new Date().toISOString(),
+    };
 
-      set((state) => ({
-        messages: [...state.messages, aiMsg],
-        isLoading: false,
-      }));
-    } catch (error) {
-      const errorMsg: ChatMessage = {
-        id: `ai-error-${Date.now()}`,
-        role: 'assistant',
-        content: `⚠️ Error: ${(error as Error).message}. Make sure the backend is running and databases are connected.`,
-        timestamp: new Date().toISOString(),
-      };
-
-      set((state) => ({
-        messages: [...state.messages, errorMsg],
-        isLoading: false,
-      }));
-    }
-  },
-
-  loadDecisions: async () => {
-    set({ decisionsLoading: true });
-    try {
-      const decisions = await fetchDecisions();
-      set({ decisions, decisionsLoading: false });
-    } catch (error) {
-      console.error('Failed to load decisions:', error);
-      set({ decisionsLoading: false });
-    }
-  },
-
-  ingest: async (rawText: string, sourceType: 'slack' | 'gmail') => {
-    try {
-      const result = await ingestText(rawText, sourceType);
-      // Refresh decisions list after ingestion
-      get().loadDecisions();
-      return { success: true, title: result.title };
-    } catch (error) {
-      return { success: false, error: (error as Error).message };
-    }
-  },
-
-  setIngestModalOpen: (open: boolean) => set({ ingestModalOpen: open }),
-
-  setExampleQuery: (query: string) => {
-    get().sendQuery(query);
+    set((state) => ({
+      messages: [...state.messages, aiMsg],
+      loading: false,
+    }));
   },
 }));

@@ -1,65 +1,75 @@
-// ============================================================
-// ProvenanceSources — Expandable section showing source links
-// ============================================================
-
 import { useState } from 'react';
-import type { Provenance } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import type { ProvenanceSource } from '../types';
 
-interface Props {
-  sources: Provenance[];
-}
+interface Props { sources: ProvenanceSource[]; }
 
 export default function ProvenanceSources({ sources }: Props) {
   const [expanded, setExpanded] = useState(false);
 
-  const formatTime = (ts: string) => {
-    try {
-      return new Date(ts).toLocaleString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-    } catch {
-      return ts;
-    }
-  };
-
   return (
-    <div className="expandable-section" id="provenance-section">
-      <div className="expandable-header" onClick={() => setExpanded(!expanded)}>
+    <div className="expandable-section">
+      <motion.div
+        className="expandable-header"
+        onClick={() => setExpanded(!expanded)}
+        whileHover={{ x: 2 }}
+        whileTap={{ scale: 0.99 }}
+      >
         <div className="expandable-header-left">
-          <span className="expandable-icon">📎</span>
-          <span className="expandable-title">Provenance Sources</span>
-          <span className="expandable-count">{sources.length}</span>
+          <span className="expandable-title">Provenance / Sources</span>
         </div>
-        <span className={`expandable-chevron ${expanded ? 'open' : ''}`}>▼</span>
-      </div>
+        <span className="section-rule" />
+        <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }}>
+          <span className="material-symbols-outlined" style={{ fontSize: 16, color: 'var(--outline)' }}>expand_more</span>
+        </motion.span>
+      </motion.div>
 
-      {expanded && (
-        <div className="expandable-body">
-          {sources.map((src, i) => (
-            <div key={i} className="provenance-card" id={`provenance-${i}`}>
-              <span className="provenance-icon">
-                {src.type === 'slack' ? '💬' : '📧'}
-              </span>
-              <div className="provenance-info">
-                <a
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            style={{ overflow: 'hidden' }}
+          >
+            <div className="expandable-body">
+              {sources.map((src, i) => (
+                <motion.a
+                  key={i}
                   href={src.link}
-                  className="provenance-link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="provenance-card"
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1, duration: 0.3 }}
+                  whileHover={{ y: -4, scale: 1.01 }}
                 >
-                  {src.link}
-                </a>
-                <div className="provenance-snippet">{src.snippet}</div>
-                <div className="provenance-time">{formatTime(src.timestamp)}</div>
-              </div>
+                  <div className={`provenance-type-icon ${src.type}`}>
+                    <span className="material-symbols-outlined filled" style={{ fontSize: 20 }}>
+                      {src.type === 'slack' ? 'hub' : 'mail'}
+                    </span>
+                  </div>
+                  <div className="provenance-info">
+                    <div className="provenance-source-label">
+                      <span className="provenance-platform">
+                        {src.type === 'slack' ? `Slack ${src.author ? `#${src.author.replace('@', '')}` : ''}` : `Email Thread`}
+                      </span>
+                      <span className="provenance-time">{src.timestamp}</span>
+                    </div>
+                    {src.snippet && <p className="provenance-snippet">"{src.snippet}"</p>}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                      {src.author && <span className="provenance-author">{src.author}</span>}
+                      <span className="provenance-view-link" style={{ marginLeft: 'auto' }}>View Original</span>
+                    </div>
+                  </div>
+                </motion.a>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

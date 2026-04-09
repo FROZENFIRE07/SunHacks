@@ -1,0 +1,266 @@
+﻿node.exe : npm error 
+code 1
+At line:1 char:1
++ & "C:\Program Files\
+nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo    
+          : 
+NotSpecified: (n    
+pm error code 1:Strin 
+   g) [], 
+RemoteExceptio    n
+    + 
+FullyQualifiedError   
+ Id : 
+NativeCommandErr    or
+ 
+npm error path D:\proj
+ects\SunHacks\frontend
+\node_modules\esbuild
+npm error command 
+failed
+npm error command C:\W
+INDOWS\system32\cmd.ex
+e /d /s /c node 
+install.js
+npm error node:interna
+l/errors:985
+npm error   const err 
+= new Error(message);
+npm error             
+  ^
+npm error
+npm error Error: 
+Command failed: 
+C:\Program 
+Files\nodejs\node.exe 
+D:\projects\SunHacks\f
+rontend\node_modules\e
+sbuild\bin\esbuild 
+--version
+npm error 
+node:child_process:964
+npm error     throw 
+err;
+npm error     ^
+npm error 
+npm error <ref *1> 
+Error: spawnSync D:\pr
+ojects\SunHacks\fronte
+nd\node_modules\@esbui
+ld\win32-x64\esbuild.e
+xe EBUSY
+npm error     at 
+Object.spawnSync (node
+:internal/child_proces
+s:1120:20)
+npm error     at 
+spawnSync (node:child_
+process:911:24)
+npm error     at 
+Object.execFileSync (n
+ode:child_process:954:
+15)
+npm error     at 
+Object.<anonymous> (D:
+\projects\SunHacks\fro
+ntend\node_modules\esb
+uild\bin\esbuild:222:2
+8)
+npm error     at 
+Module._compile (node:
+internal/modules/cjs/l
+oader:1804:14)
+npm error     at 
+Object..js (node:inter
+nal/modules/cjs/loader
+:1936:10)
+npm error     at 
+Module.load (node:inte
+rnal/modules/cjs/loade
+r:1525:32)
+npm error     at 
+Module._load (node:int
+ernal/modules/cjs/load
+er:1327:12)
+npm error     at Traci
+ngChannel.traceSync (n
+ode:diagnostics_channe
+l:328:14)
+npm error     at 
+wrapModuleLoad (node:i
+nternal/modules/cjs/lo
+ader:245:24) {
+npm error   errno: 
+-4082,
+npm error   code: 
+'EBUSY',
+npm error   syscall: 
+'spawnSync D:\\project
+s\\SunHacks\\frontend\
+\node_modules\\@esbuil
+d\\win32-x64\\esbuild.
+exe',
+npm error   path: 'D:\
+\projects\\SunHacks\\f
+rontend\\node_modules\
+\@esbuild\\win32-x64\\
+esbuild.exe',
+npm error   
+spawnargs: [ 
+'--version' ],
+npm error   error: 
+[Circular *1],
+npm error   status: 
+null,
+npm error   signal: 
+null,
+npm error   output: 
+null,
+npm error   pid: 0,
+npm error   stdout: 
+undefined,
+npm error   stderr: 
+undefined
+npm error }
+npm error 
+npm error Node.js 
+v24.13.1
+npm error
+npm error     at 
+genericNodeError (node
+:internal/errors:985:1
+5)
+npm error     at 
+wrappedFn (node:intern
+al/errors:539:14)
+npm error     at 
+checkExecSyncError (no
+de:child_process:925:1
+1)
+npm error     at 
+Object.execFileSync (n
+ode:child_process:961:
+15)
+npm error     at 
+validateBinaryVersion 
+(D:\projects\SunHacks\
+frontend\node_modules\
+esbuild\install.js:102
+:28)
+npm error     at D:\pr
+ojects\SunHacks\fronte
+nd\node_modules\esbuil
+d\install.js:285:5 {
+npm error   status: 1,
+npm error   signal: 
+null,
+npm error   output: [
+npm error     null,
+npm error     
+Buffer(0) 
+[Uint8Array] [],
+npm error     
+Buffer(1228) 
+[Uint8Array] [
+npm error       110, 
+111, 100, 101,  58,  
+99, 104, 105, 108, 
+100,  95, 112,
+npm error       114, 
+111,  99, 101, 115, 
+115,  58,  57,  54,  
+52,  13,  10,
+npm error        32,  
+32,  32,  32, 116, 
+104, 114, 111, 119,  
+32, 101, 114,
+npm error       114,  
+59,  13,  10,  32,  
+32,  32,  32,  94,  
+13,  10,  13,
+npm error        10,  
+60, 114, 101, 102,  
+32,  42,  49,  62,  
+32,  69, 114,
+npm error       114, 
+111, 114,  58,  32, 
+115, 112,  97, 119, 
+110,  83, 121,
+npm error       110,  
+99,  32,  68,  58,  
+92, 112, 114, 111, 
+106, 101,  99,
+npm error       116, 
+115,  92,  83, 117, 
+110,  72,  97,  99, 
+107, 115,  92,
+npm error       102, 
+114, 111, 110,
+npm error       ... 
+1128 more items
+npm error     ]
+npm error   ],
+npm error   pid: 
+23436,
+npm error   stdout: 
+Buffer(0) 
+[Uint8Array] [],
+npm error   stderr: 
+Buffer(1228) 
+[Uint8Array] [
+npm error     110, 
+111, 100, 101,  58,  
+99, 104, 105, 108, 
+100,  95, 112,
+npm error     114, 
+111,  99, 101, 115, 
+115,  58,  57,  54,  
+52,  13,  10,
+npm error      32,  
+32,  32,  32, 116, 
+104, 114, 111, 119,  
+32, 101, 114,
+npm error     114,  
+59,  13,  10,  32,  
+32,  32,  32,  94,  
+13,  10,  13,
+npm error      10,  
+60, 114, 101, 102,  
+32,  42,  49,  62,  
+32,  69, 114,
+npm error     114, 
+111, 114,  58,  32, 
+115, 112,  97, 119, 
+110,  83, 121,
+npm error     110,  
+99,  32,  68,  58,  
+92, 112, 114, 111, 
+106, 101,  99,
+npm error     116, 
+115,  92,  83, 117, 
+110,  72,  97,  99, 
+107, 115,  92,
+npm error     102, 
+114, 111, 110,
+npm error     ... 
+1128 more items
+npm error   ]
+npm error }
+npm error
+npm error Node.js 
+v24.13.1
+npm error A complete 
+log of this run can 
+be found in: C:\Users\
+user\AppData\Local\npm
+-cache\_logs\2026-04-0
+9T20_24_46_627Z-debug-
+0.log

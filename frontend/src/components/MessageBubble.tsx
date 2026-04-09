@@ -1,69 +1,60 @@
-// ============================================================
-// MessageBubble — Renders a single chat message
-// with expandable Reasoning Steps and Provenance sections
-// ============================================================
-
-import { useState } from 'react';
+import { motion } from 'framer-motion';
 import type { ChatMessage } from '../types';
 import ReasoningSteps from './ReasoningSteps';
 import ProvenanceSources from './ProvenanceSources';
 
-interface Props {
-  message: ChatMessage;
-}
+interface Props { message: ChatMessage; }
 
 export default function MessageBubble({ message }: Props) {
   if (message.role === 'user') {
     return (
-      <div className="message message-user">
+      <motion.div
+        className="message message-user"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+      >
+        <span className="message-label">
+          <span>User Query • {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+        </span>
         <div className="message-bubble">{message.content}</div>
-      </div>
+      </motion.div>
     );
   }
 
-  const qr = message.queryResponse;
+  const r = message.response;
+  if (!r) return null;
+
+  const confLevel = r.confidence >= 80 ? 'HIGH' : r.confidence >= 50 ? 'MEDIUM' : 'LOW';
 
   return (
-    <div className="message message-ai">
-      <div className="message-label">
-        <span className="message-label-dot" />
-        OMRE
-      </div>
-      <div className="message-bubble">{message.content}</div>
-
-      {/* Confidence Bar */}
-      {qr && qr.confidence > 0 && (
-        <div className="confidence-bar">
-          <span>Confidence</span>
-          <div className="confidence-track">
-            <div
-              className="confidence-fill"
-              style={{
-                width: `${qr.confidence * 100}%`,
-                background:
-                  qr.confidence >= 0.7
-                    ? 'var(--accent-emerald)'
-                    : qr.confidence >= 0.4
-                    ? 'var(--accent-amber)'
-                    : 'var(--accent-rose)',
-              }}
-            />
-          </div>
-          <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
-            {Math.round(qr.confidence * 100)}%
+    <motion.div
+      className="message message-ai"
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+    >
+      {/* ANSWER BLOCK */}
+      <div className="answer-block">
+        <div className="answer-header">
+          <span className="confidence-badge" style={{
+            background: r.confidence >= 80 ? 'rgba(77,142,255,0.2)' : 'var(--surface-variant)',
+            color: r.confidence >= 80 ? 'var(--primary)' : 'var(--outline)'
+          }}>
+            {confLevel} CONFIDENCE ({Math.round(r.confidence)}%)
           </span>
         </div>
-      )}
+        <div className="answer-text">{r.answer.split('.')[0]}.</div>
+        {r.answer.split('.').length > 1 && (
+          <p className="answer-detail">{r.answer.split('.').slice(1).join('.').trim()}</p>
+        )}
+      </div>
 
-      {/* Expandable Reasoning Steps */}
-      {qr && qr.reasoningSteps && qr.reasoningSteps.length > 0 && (
-        <ReasoningSteps steps={qr.reasoningSteps} />
-      )}
+      {/* REASONING SECTION */}
+      {r.reasoningSteps?.length > 0 && <ReasoningSteps steps={r.reasoningSteps} />}
 
-      {/* Expandable Provenance Sources */}
-      {qr && qr.provenance && qr.provenance.length > 0 && (
-        <ProvenanceSources sources={qr.provenance} />
-      )}
-    </div>
+      {/* PROVENANCE SECTION */}
+      {r.provenance?.length > 0 && <ProvenanceSources sources={r.provenance} />}
+    </motion.div>
   );
 }

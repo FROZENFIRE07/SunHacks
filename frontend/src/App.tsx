@@ -1,30 +1,59 @@
 // ============================================================
-// OMRE Frontend — Main Application
+// OMRE Frontend — Main Application with View Routing
 // ============================================================
 
-import { useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from './store';
-import Sidebar from './components/Sidebar';
-import ChatArea from './components/ChatArea';
-import InputBar from './components/InputBar';
-import IngestModal from './components/IngestModal';
+import LoginScreen from './components/LoginScreen';
+import Dashboard from './components/Dashboard';
+import DecisionDetailView from './components/DecisionDetailView';
+import DecisionsView from './components/DecisionsView';
+import ProvenanceView from './components/ProvenanceView';
+import AuditTrailView from './components/AuditTrailView';
+import GraphView from './components/GraphView';
+
+const pageVariants = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' as const } },
+  exit: { opacity: 0, y: -8, transition: { duration: 0.2 } },
+};
 
 export default function App() {
-  const loadDecisions = useStore((s) => s.loadDecisions);
-  const ingestModalOpen = useStore((s) => s.ingestModalOpen);
+  const currentView = useStore((s) => s.currentView);
 
-  useEffect(() => {
-    loadDecisions();
-  }, [loadDecisions]);
+  const renderView = () => {
+    switch (currentView) {
+      case 'login':
+        return <LoginScreen key="login" />;
+      case 'dashboard':
+        return <Dashboard key="dashboard" />;
+      case 'decisions':
+        return <DecisionsView key="decisions" />;
+      case 'provenance':
+        return <ProvenanceView key="provenance" />;
+      case 'audit':
+        return <AuditTrailView key="audit" />;
+      case 'graph':
+        return <GraphView key="graph" />;
+      case 'detail':
+        return <DecisionDetailView key="detail" />;
+      default:
+        return <LoginScreen key="default" />;
+    }
+  };
 
   return (
-    <div className="app-layout">
-      <Sidebar />
-      <main className="main-content">
-        <ChatArea />
-        <InputBar />
-      </main>
-      {ingestModalOpen && <IngestModal />}
-    </div>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={currentView}
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        style={{ minHeight: '100vh' }}
+      >
+        {renderView()}
+      </motion.div>
+    </AnimatePresence>
   );
 }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrgMemory - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#4d8eff",
+                        "background": "#131315",
+                        "inverse-surface": "#e5e1e4",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#424754",
+                        "surface-container-high": "#2a2a2c",
+                        "on-primary-container": "#00285d",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary-container": "#9fb5e7",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#304671",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#311400",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-tertiary-container": "#461f00",
+                        "on-background": "#e5e1e4",
+                        "error-container": "#93000a",
+                        "outline": "#8c909f",
+                        "inverse-on-surface": "#313032",
+                        "primary": "#adc6ff",
+                        "on-secondary": "#182f59",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-lowest": "#0e0e10",
+                        "tertiary-fixed": "#ffdcc6",
+                        "secondary": "#b1c6f9",
+                        "surface-bright": "#39393b",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-highest": "#353437",
+                        "on-tertiary": "#502400",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-surface": "#e5e1e4",
+                        "surface-dim": "#131315",
+                        "tertiary": "#ffb786",
+                        "on-primary": "#002e6a",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-tint": "#adc6ff",
+                        "tertiary-container": "#df7412",
+                        "secondary-fixed-dim": "#b1c6f9",
+                        "surface-container-low": "#1c1b1d",
+                        "surface": "#131315",
+                        "on-error": "#690005",
+                        "inverse-primary": "#005ac2",
+                        "surface-container": "#201f22",
+                        "surface-variant": "#353437",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-container": "#304671"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .obsidian-glow {
+            background: linear-gradient(135deg, #adc6ff 0%, #4d8eff 100%);
+        }
+        .asymmetric-offset {
+            margin-left: 10%;
+        }
+        .glass-panel {
+            background-color: rgba(53, 52, 55, 0.6);
+            backdrop-filter: blur(24px);
+        }
+        .intent-stripe-primary { border-left: 4px solid #adc6ff; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col">
+<main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute -bottom-[20%] -right-[10%] w-[60%] h-[60%] rounded-full bg-tertiary/5 blur-[120px]"></div>
+</div>
+<div class="w-full max-w-md z-10">
+<div class="bg-surface-container-low rounded-xl p-8 shadow-[40px_0_40px_rgba(53,52,55,0.06)] relative overflow-hidden">
+<div class="mb-10">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-8 h-8 obsidian-glow rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<h1 class="font-headline font-bold text-2xl tracking-tight bg-gradient-to-r from-[#adc6ff] to-[#4d8eff] bg-clip-text text-transparent">OrgMemory</h1>
+</div>
+<div class="intent-stripe-primary pl-4 mb-2">
+<h2 class="text-headline-sm font-headline text-primary text-xl font-semibold">Authentication</h2>
+</div>
+<p class="text-on-surface-variant text-sm asymmetric-offset">Access the Deep-Obsidian protocol and encrypted audit trails.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-4">
+<div class="relative">
+<label class="block text-[0.6875rem] font-label uppercase tracking-[0.05em] text-outline mb-1.5 ml-1" for="email">Identity Endpoint</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant/15 focus:border-primary focus:ring-0 text-on-surface py-3 pl-10 pr-4 text-sm transition-all duration-200 placeholder:text-outline/40" id="email" placeholder="email@organization.com" type="email"/>
+</div>
+</div>
+<div class="relative">
+<label class="block text-[0.6875rem] font-label uppercase tracking-[0.05em] text-outline mb-1.5 ml-1" for="password">Access Key</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant/15 focus:border-primary focus:ring-0 text-on-surface py-3 pl-10 pr-4 text-sm transition-all duration-200 placeholder:text-outline/40" id="password" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-[0.6875rem] font-label text-outline px-1">
+<label class="flex items-center gap-2 cursor-pointer hover:text-on-surface transition-colors">
+<input class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant/30 text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span>Maintain Session</span>
+</label>
+<a class="hover:text-primary transition-colors" href="#">Recovery Protocol</a>
+</div>
+<div class="pt-4 space-y-3">
+<button class="w-full obsidian-glow text-on-primary-container font-headline font-bold py-3 rounded-md shadow-lg transform active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span>Login</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container-highest text-on-surface font-headline font-semibold py-3 rounded-md hover:bg-surface-bright transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+<span>Demo Login</span>
+</button>
+</div>
+</form>
+<div class="mt-8 pt-6 border-t-2 border-surface-container-highest/40 flex justify-between items-center text-[0.6875rem] font-label text-outline uppercase tracking-wider">
+<span>Forensic v4.2.0</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#adc6ff]"></span>
+<span>Node Active</span>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center">
+<p class="text-on-surface-variant text-xs flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm">shield</span>
+                    Encrypted via Forensic Intel Obsidian-Glow Architecture
+                </p>
+</div>
+</div>
+</main>
+<footer class="p-6 text-center text-outline text-[0.6875rem] font-label tracking-widest uppercase">
+        © 2024 OrgMemory Architecture. All Rights Reserved.
+    </footer>
+</body></html>
