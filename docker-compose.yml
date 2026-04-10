@@ -1,6 +1,6 @@
 # ============================================================
 # Docker Compose — OMRE Infrastructure
-# MongoDB + Neo4j + ChromaDB
+# MongoDB + Neo4j + ChromaDB + Ingestion Pipeline
 # ============================================================
 
 version: '3.8'
@@ -23,8 +23,8 @@ services:
     image: neo4j:5
     container_name: omre-neo4j
     ports:
-      - "7474:7474"  # Browser UI
-      - "7687:7687"  # Bolt protocol
+      - "7474:7474" # Browser UI
+      - "7687:7687" # Bolt protocol
     volumes:
       - neo4j_data:/data
     environment:
@@ -45,7 +45,63 @@ services:
       ANONYMIZED_TELEMETRY: "FALSE"
     restart: unless-stopped
 
+  # ── Slack Ingestion Worker ─────────────────────────────────
+  # Run with: docker compose --profile seed run omre-slack-listener
+  omre-slack-listener:
+    build:
+      context: ./ingestion
+      dockerfile: Dockerfile
+    container_name: omre-slack-listener
+    environment:
+      - SLACK_USER_TOKEN=${SLACK_USER_TOKEN}
+      - OMRE_BACKEND_URL=http://host.docker.internal:3001
+      - SLACK_TARGET_CHANNELS=${SLACK_TARGET_CHANNELS:-research,general,architecture,engineering}
+      - MIN_REPLY_COUNT=${MIN_REPLY_COUNT:-3}
+      - MAX_MESSAGES_PER_CHANNEL=${MAX_MESSAGES_PER_CHANNEL:-500}
+    volumes:
+      - ingestion_data:/app/data
+    command: [ "python", "slack_public_listener.py" ]
+    profiles: [ "seed" ]
+
+  # ── GitHub Ingestion Worker ────────────────────────────────
+  # Run with: docker compose --profile seed run omre-github-listener
+  omre-github-listener:
+    build:
+      context: ./ingestion
+      dockerfile: Dockerfile
+    container_name: omre-github-listener
+    environment:
+      - GITHUB_PAT=${GITHUB_PAT}
+      - OMRE_BACKEND_URL=http://host.docker.internal:3001
+      - MAX_ISSUES_PER_REPO=${MAX_ISSUES_PER_REPO:-50}
+      - MIN_GITHUB_COMMENTS=${MIN_GITHUB_COMMENTS:-2}
+    volumes:
+      - ingestion_data:/app/data
+    command: [ "python", "github_reasoning_ingestor.py" ]
+    profiles: [ "seed" ]
+
+  # ── Full Seed Orchestrator ─────────────────────────────────
+  # Run with: docker compose --profile seed run omre-seeder
+  omre-seeder:
+    build:
+      context: ./ingestion
+      dockerfile: Dockerfile
+    container_name: omre-seeder
+    environment:
+      - SLACK_USER_TOKEN=${SLACK_USER_TOKEN}
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - GITHUB_PAT=${GITHUB_PAT}
+      - OMRE_BACKEND_URL=http://host.docker.internal:3001
+      - SLACK_TARGET_CHANNELS=${SLACK_TARGET_CHANNELS:-research,general,architecture,engineering}
+      - SKIP_SLACK=${SKIP_SLACK:-0}
+      - SKIP_GITHUB=${SKIP_GITHUB:-0}
+    volumes:
+      - ingestion_data:/app/data
+    command: [ "python", "public_demo_seed.py" ]
+    profiles: [ "seed" ]
+
 volumes:
   mongodb_data:
   neo4j_data:
   chroma_data:
+  ingestion_data:

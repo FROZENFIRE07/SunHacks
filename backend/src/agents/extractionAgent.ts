@@ -19,59 +19,78 @@ const ExtractionSchema = z.object({
   tradeoffs: z.array(z.string()).describe('Tradeoffs, risks, or downsides that were identified'),
   justification: z.string().describe('The core rationale explaining why the final choice was made'),
   selectedPath: z.string().describe('The final decision or chosen approach'),
-  confidence: z.number().min(0).max(1).describe('Confidence score 0.0-1.0 in the accuracy of this extraction'),
+  confidence: z.number().min(0).max(1).default(0.7).describe('Confidence score 0.0-1.0'),
   tags: z.array(z.string()).describe('Category tags like infrastructure, vendor, security, architecture'),
   reasoningSteps: z.array(
     z.object({
-      stepType: z.enum(['pro', 'con', 'fact', 'risk']).describe('Type of reasoning step'),
+      stepType: z.enum(['pro', 'con', 'fact', 'risk', 'tradeoff', 'context']).describe('Type: pro, con, fact, risk, tradeoff, or context'),
       content: z.string().describe('The content of this reasoning step'),
-      confidence: z.number().min(0).max(1).describe('Confidence for this specific step'),
+      confidence: z.number().min(0).max(1).default(0.7).describe('Confidence for this specific step'),
     })
-  ).describe('Ordered reasoning steps that led to the decision'),
+  ).max(8).describe('Max 8 reasoning steps. stepType must be: pro, con, fact, risk, tradeoff, context'),
 });
+
+const SYSTEM_PROMPT = `You are an expert organizational knowledge analyst. Analyze the thread and extract the REASONING behind the decision.
+
+Extract:
+1. Decision title (concise)
+2. Problem statement
+3. Alternatives considered
+4. Tradeoffs identified
+5. Justification (WHY the choice was made)
+6. Selected path (WHAT was chosen)
+7. Tags for categorization
+8. Reasoning steps (MAX 8, most important only)
+
+CRITICAL RULES:
+- stepType MUST be one of: "pro", "con", "fact", "risk", "tradeoff", "context"
+- Maximum 8 reasoning steps — pick the most important arguments
+- Always include the top-level "confidence" field (0.0-1.0)
+- Keep content strings SHORT — one sentence each`;
 
 /**
  * Extract decision reasoning from raw text using Groq LLM.
- * 
- * @param rawText - The raw Slack/Gmail thread text
- * @param sourceType - Whether this came from 'slack' or 'gmail'
- * @returns Structured extraction result
+ * Includes retry logic for Groq function calling failures.
  */
 export async function extractReasoning(
   rawText: string,
   sourceType: 'slack' | 'gmail' | 'meeting'
 ): Promise<ExtractionResult> {
-  const llm = new ChatGroq({
-    apiKey: process.env.GROQ_API_KEY,
-    model: 'llama-3.1-8b-instant', // 8b-instant for token efficiency
-    temperature: 0.1, // Low temp for deterministic extraction
-    maxTokens: 1500, // Cap extraction output
-  });
+  // Truncate very long inputs to prevent token overflow
+  const truncatedText = rawText.length > 6000
+    ? rawText.slice(0, 6000) + '\n\n[...truncated]'
+    : rawText;
 
-  // Use LangChain's withStructuredOutput for type-safe extraction
-  const structuredLlm = llm.withStructuredOutput(ExtractionSchema);
+  // Try up to 2 times — retry with tighter constraints on failure
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const llm = new ChatGroq({
+        apiKey: process.env.GROQ_API_KEY,
+        model: 'llama-3.1-8b-instant',
+        temperature: attempt === 1 ? 0.1 : 0.05,
+        maxTokens: attempt === 1 ? 2500 : 1500,
+      });
 
-  const systemPrompt = `You are an expert organizational knowledge analyst. Your job is to analyze team communication threads and extract the REASONING behind decisions — not just what was decided, but WHY.
+      const structuredLlm = llm.withStructuredOutput(ExtractionSchema);
 
-You must extract:
-1. The decision title (concise summary)
-2. The problem statement (what issue triggered the discussion)
-3. All alternatives that were considered (even briefly mentioned ones)
-4. Tradeoffs that were identified (costs, risks, technical debt)
-5. The justification (WHY the final choice was made)
-6. The selected path (WHAT was chosen)
-7. Tags for categorization
-8. Detailed reasoning steps (pro/con/fact/risk) that show the logical chain
+      const userPrompt = attempt === 1
+        ? `Analyze this ${sourceType} thread and extract the decision reasoning:\n\n${truncatedText}`
+        : `Extract the key decision from this text. Keep it very brief — max 5 reasoning steps, short content:\n\n${truncatedText}`;
 
-Be thorough with reasoning steps — extract every argument, counterargument, fact cited, and risk identified. Each step should be a distinct logical point.
+      const result = await structuredLlm.invoke([
+        { role: 'system', content: `${SYSTEM_PROMPT}\n\nSource type: ${sourceType}` },
+        { role: 'user', content: userPrompt },
+      ]);
 
-Source type: ${sourceType}
-Assign a confidence score based on how clear and explicit the reasoning is in the text.`;
+      return result as ExtractionResult;
+    } catch (err) {
+      if (attempt < 2) {
+        console.log(`  ⚠️ Extraction attempt ${attempt} failed, retrying with tighter constraints...`);
+        continue;
+      }
+      throw err;
+    }
+  }
 
-  const result = await structuredLlm.invoke([
-    { role: 'system', content: systemPrompt },
-    { role: 'user', content: `Analyze this ${sourceType} thread and extract the complete decision reasoning:\n\n${rawText}` },
-  ]);
-
-  return result as ExtractionResult;
+  throw new Error('Extraction failed after 2 attempts');
 }

@@ -25,7 +25,7 @@ export interface Decision {
  * Reasoning step — a single logical step in the reasoning chain.
  */
 export interface ReasoningStep {
-  stepType: 'pro' | 'con' | 'fact' | 'risk';
+  stepType: 'pro' | 'con' | 'fact' | 'risk' | 'tradeoff' | 'context';
   content: string;
   confidence: number;
 }

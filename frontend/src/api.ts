@@ -85,3 +85,25 @@ export async function fetchStalkerStatus(): Promise<StalkerStatus> {
   }
   return res.json();
 }
+
+/**
+ * Ingest a public GitHub repo — fetches issues and stores directly.
+ */
+export async function ingestGithubRepo(repoUrl: string): Promise<{
+  success: boolean;
+  repo?: string;
+  ingested?: number;
+  decisions?: { decisionId: string; title: string }[];
+  error?: string;
+}> {
+  const res = await fetch(`${API_BASE}/ingest/github`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ repoUrl }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: 'Network error' }));
+    throw new Error(err.error || `GitHub ingest failed (${res.status})`);
+  }
+  return res.json();
+}

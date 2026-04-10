@@ -7,6 +7,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import apiRoutes from './routes/api';
+import githubRoutes from './routes/github';
 import stalkerRoutes from './routes/stalkerRoutes';
 import { triggerPassiveStalking } from './agents/passiveStalker';
 import { startSlackStalker } from './slack/stalker';
@@ -40,6 +41,7 @@ app.get('/health', (_req, res) => {
 
 // ─── API Routes ────────────────────────────────────────────────
 app.use('/api', apiRoutes);
+app.use('/api/ingest', githubRoutes);
 app.use('/api/stalker', stalkerRoutes);
 
 // ─── Start Server ──────────────────────────────────────────────

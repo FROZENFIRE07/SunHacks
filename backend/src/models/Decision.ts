@@ -56,7 +56,7 @@ const DecisionSchema = new Schema<IDecisionDoc>(
     rawText: { type: String, required: true },
     reasoningSteps: [
       {
-        stepType: { type: String, enum: ['pro', 'con', 'fact', 'risk'] },
+        stepType: { type: String, enum: ['pro', 'con', 'fact', 'risk', 'tradeoff', 'context'] },
         content: { type: String },
         confidence: { type: Number },
       },
