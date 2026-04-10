@@ -9,6 +9,13 @@ backend/dist/
 .env
 backend/.env
 
+# OAuth / Secrets
+credentials.json
+backend/credentials.json
+backend/client_secret_*.json
+token.json
+backend/token.json
+
 # IDE
 .vscode/
 .idea/

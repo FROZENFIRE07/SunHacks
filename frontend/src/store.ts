@@ -3,10 +3,16 @@
 // ============================================================
 
 import { create } from 'zustand';
-import type { ChatMessage, DecisionSummary, QueryResponse } from './types';
-import { submitQuery, fetchDecisions, ingestText } from './api';
+import type { ChatMessage, DecisionSummary, DecisionDetail, QueryResponse, StalkerStatus, AppView } from './types';
+import { submitQuery, fetchDecisions, fetchDecisionDetail as fetchDetail, ingestText, triggerStalker, fetchStalkerStatus } from './api';
+
+let lastStalkerTrigger = 0;
 
 interface AppState {
+  // Routing
+  activeView: AppView;
+  setView: (view: AppView) => void;
+
   // Chat state
   messages: ChatMessage[];
   isLoading: boolean;
@@ -15,23 +21,45 @@ interface AppState {
   decisions: DecisionSummary[];
   decisionsLoading: boolean;
 
+  // Decision detail
+  selectedDecision: DecisionDetail | null;
+  selectedDecisionLoading: boolean;
+
+  // Stalker
+  stalkerStatus: StalkerStatus | null;
+
   // Ingest modal
   ingestModalOpen: boolean;
 
   // Actions
   sendQuery: (queryText: string) => Promise<void>;
   loadDecisions: () => Promise<void>;
-  ingest: (rawText: string, sourceType: 'slack' | 'gmail') => Promise<{ success: boolean; title?: string; error?: string }>;
+  loadDecisionDetail: (id: string) => Promise<void>;
+  ingest: (rawText: string, sourceType: 'slack' | 'gmail' | 'meeting') => Promise<{ success: boolean; title?: string; error?: string }>;
   setIngestModalOpen: (open: boolean) => void;
   setExampleQuery: (query: string) => void;
+  triggerPassiveStalking: () => Promise<void>;
+  loadStalkerStatus: () => Promise<void>;
 }
 
 export const useStore = create<AppState>((set, get) => ({
+  activeView: 'landing',
   messages: [],
   isLoading: false,
   decisions: [],
   decisionsLoading: false,
+  selectedDecision: null,
+  selectedDecisionLoading: false,
+  stalkerStatus: null,
   ingestModalOpen: false,
+
+  setView: (view: AppView) => {
+    set({ activeView: view });
+    // Trigger passive stalking on navigation (silent)
+    if (view === 'dashboard' || view === 'data-mines') {
+      get().triggerPassiveStalking();
+    }
+  },
 
   sendQuery: async (queryText: string) => {
     const userMsg: ChatMessage = {
@@ -87,7 +115,18 @@ export const useStore = create<AppState>((set, get) => ({
     }
   },
 
-  ingest: async (rawText: string, sourceType: 'slack' | 'gmail') => {
+  loadDecisionDetail: async (id: string) => {
+    set({ selectedDecisionLoading: true, selectedDecision: null });
+    try {
+      const decision = await fetchDetail(id);
+      set({ selectedDecision: decision, selectedDecisionLoading: false, activeView: 'decision-detail' });
+    } catch (error) {
+      console.error('Failed to load decision detail:', error);
+      set({ selectedDecisionLoading: false });
+    }
+  },
+
+  ingest: async (rawText: string, sourceType: 'slack' | 'gmail' | 'meeting') => {
     try {
       const result = await ingestText(rawText, sourceType);
       // Refresh decisions list after ingestion
@@ -101,6 +140,33 @@ export const useStore = create<AppState>((set, get) => ({
   setIngestModalOpen: (open: boolean) => set({ ingestModalOpen: open }),
 
   setExampleQuery: (query: string) => {
+    set({ activeView: 'dashboard' });
     get().sendQuery(query);
+  },
+
+  triggerPassiveStalking: async () => {
+    // Debounce — only trigger once per 60 seconds
+    const now = Date.now();
+    if (now - lastStalkerTrigger < 60000) return;
+    lastStalkerTrigger = now;
+    try {
+      await triggerStalker();
+      // Refresh decisions after a delay to allow processing
+      setTimeout(() => {
+        get().loadDecisions();
+        get().loadStalkerStatus();
+      }, 3000);
+    } catch {
+      // Silent
+    }
+  },
+
+  loadStalkerStatus: async () => {
+    try {
+      const status = await fetchStalkerStatus();
+      set({ stalkerStatus: status });
+    } catch {
+      // Silent
+    }
   },
 }));

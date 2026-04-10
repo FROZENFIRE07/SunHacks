@@ -22,7 +22,7 @@ import { ExtractionResult, Decision } from '../types';
 export async function storeDecision(
   extraction: ExtractionResult,
   rawText: string,
-  sourceType: 'slack' | 'gmail'
+  sourceType: 'slack' | 'gmail' | 'meeting'
 ): Promise<{ decisionId: string; title: string }> {
   const decisionId = uuidv4();
   const timestamp = new Date().toISOString();

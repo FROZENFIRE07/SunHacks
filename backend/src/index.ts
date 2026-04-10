@@ -7,6 +7,10 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import apiRoutes from './routes/api';
+import stalkerRoutes from './routes/stalkerRoutes';
+import { triggerPassiveStalking } from './agents/passiveStalker';
+import { startSlackStalker } from './slack/stalker';
+import { startGmailPolling } from './gmail/stalker';
 import {
   connectMongo,
   connectNeo4j,
@@ -36,6 +40,7 @@ app.get('/health', (_req, res) => {
 
 // ─── API Routes ────────────────────────────────────────────────
 app.use('/api', apiRoutes);
+app.use('/api/stalker', stalkerRoutes);
 
 // ─── Start Server ──────────────────────────────────────────────
 async function start() {
@@ -67,6 +72,27 @@ async function start() {
   } else {
     console.log('✅ Groq API key configured');
   }
+
+  // Auto-trigger passive stalking (non-blocking)
+  setTimeout(() => {
+    triggerPassiveStalking().catch((err) =>
+      console.error('Passive stalker startup error:', err)
+    );
+  }, 2000);
+
+  // Start Slack live stalker (non-blocking)
+  setTimeout(() => {
+    startSlackStalker().catch((err) =>
+      console.error('Slack stalker startup error:', err)
+    );
+  }, 4000);
+
+  // Start Gmail polling stalker (non-blocking)
+  setTimeout(() => {
+    startGmailPolling().catch((err) =>
+      console.error('Gmail stalker startup error:', err)
+    );
+  }, 6000);
 
   app.listen(PORT, () => {
     console.log(`\n🌐 OMRE Backend running at http://localhost:${PORT}`);

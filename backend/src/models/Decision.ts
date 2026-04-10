@@ -52,7 +52,7 @@ const DecisionSchema = new Schema<IDecisionDoc>(
     tradeoffsIdentified: [{ type: String }],
     selectedPath: { type: String, required: true },
     justification: { type: String, required: true },
-    sourceType: { type: String, enum: ['slack', 'gmail'], required: true },
+    sourceType: { type: String, enum: ['slack', 'gmail', 'meeting'], required: true },
     rawText: { type: String, required: true },
     reasoningSteps: [
       {
@@ -63,7 +63,7 @@ const DecisionSchema = new Schema<IDecisionDoc>(
     ],
     provenance: [
       {
-        type: { type: String, enum: ['slack', 'gmail'] },
+        type: { type: String, enum: ['slack', 'gmail', 'meeting'] },
         link: { type: String },
         snippet: { type: String },
         timestamp: { type: String },

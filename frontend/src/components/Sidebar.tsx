@@ -1,13 +1,22 @@
 // ============================================================
-// Sidebar — Decision list + Ingest button
+// Sidebar — Navigation + Decision list + Ingest button
 // ============================================================
 
 import { useStore } from '../store';
+
+const sourceIcons: Record<string, string> = {
+  slack: '💬',
+  gmail: '📧',
+  meeting: '🎙️',
+};
 
 export default function Sidebar() {
   const decisions = useStore((s) => s.decisions);
   const decisionsLoading = useStore((s) => s.decisionsLoading);
   const setIngestModalOpen = useStore((s) => s.setIngestModalOpen);
+  const activeView = useStore((s) => s.activeView);
+  const setView = useStore((s) => s.setView);
+  const loadDecisionDetail = useStore((s) => s.loadDecisionDetail);
 
   const formatDate = (ts: string) => {
     try {
@@ -30,12 +39,28 @@ export default function Sidebar() {
     <aside className="sidebar">
       {/* Logo */}
       <div className="sidebar-header">
-        <div className="sidebar-logo">
+        <div className="sidebar-logo" onClick={() => setView('landing')}>
           <div className="sidebar-logo-icon">Ω</div>
           <h1>OMRE</h1>
         </div>
         <div className="sidebar-subtitle">Organizational Memory Engine</div>
       </div>
+
+      {/* Navigation */}
+      <nav className="sidebar-nav">
+        <button
+          className={`sidebar-nav-item ${activeView === 'dashboard' ? 'active' : ''}`}
+          onClick={() => setView('dashboard')}
+        >
+          💬 Chat
+        </button>
+        <button
+          className={`sidebar-nav-item ${activeView === 'data-mines' ? 'active' : ''}`}
+          onClick={() => setView('data-mines')}
+        >
+          ⛏️ Data Mines
+        </button>
+      </nav>
 
       {/* Ingest Button */}
       <div className="ingest-panel">
@@ -65,11 +90,16 @@ export default function Sidebar() {
         )}
 
         {decisions.map((d) => (
-          <div key={d.decisionId} className="decision-item" id={`decision-${d.decisionId}`}>
+          <div
+            key={d.decisionId}
+            className="decision-item"
+            id={`decision-${d.decisionId}`}
+            onClick={() => loadDecisionDetail(d.decisionId)}
+          >
             <div className="decision-item-title">{d.title}</div>
             <div className="decision-item-meta">
               <span className={`source-badge ${d.sourceType}`}>
-                {d.sourceType === 'slack' ? '💬' : '📧'} {d.sourceType}
+                {sourceIcons[d.sourceType] || '📄'} {d.sourceType}
               </span>
               <span
                 className="confidence-dot"

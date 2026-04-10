@@ -1,12 +1,12 @@
 // ============================================================
-// IngestModal — Modal for ingesting Slack/Gmail discussions
+// IngestModal — Modal for ingesting Slack/Gmail/Meeting discussions
 // ============================================================
 
 import { useState } from 'react';
 import { useStore } from '../store';
 
 export default function IngestModal() {
-  const [sourceType, setSourceType] = useState<'slack' | 'gmail'>('slack');
+  const [sourceType, setSourceType] = useState<'slack' | 'gmail' | 'meeting'>('slack');
   const [rawText, setRawText] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<{ success: boolean; message: string } | null>(null);
@@ -63,13 +63,19 @@ Decision: We go with MongoDB. Rationale: Schema flexibility, team expertise 4:1 
             className={`source-type-btn ${sourceType === 'slack' ? 'active' : ''}`}
             onClick={() => setSourceType('slack')}
           >
-            💬 Slack Thread
+            💬 Slack
           </button>
           <button
             className={`source-type-btn ${sourceType === 'gmail' ? 'active' : ''}`}
             onClick={() => setSourceType('gmail')}
           >
-            📧 Email Thread
+            📧 Email
+          </button>
+          <button
+            className={`source-type-btn ${sourceType === 'meeting' ? 'active' : ''}`}
+            onClick={() => setSourceType('meeting')}
+          >
+            🎙️ Meeting
           </button>
         </div>
 
@@ -77,7 +83,7 @@ Decision: We go with MongoDB. Rationale: Schema flexibility, team expertise 4:1 
         <textarea
           id="ingest-text-input"
           className="ingest-textarea"
-          placeholder="Paste a Slack or email thread here..."
+          placeholder="Paste a Slack, email, or meeting thread here..."
           value={rawText}
           onChange={(e) => setRawText(e.target.value)}
         />
@@ -89,7 +95,7 @@ Decision: We go with MongoDB. Rationale: Schema flexibility, team expertise 4:1 
               marginTop: '8px',
               background: 'none',
               border: 'none',
-              color: 'var(--accent-indigo)',
+              color: 'var(--accent-silver)',
               fontSize: '12px',
               cursor: 'pointer',
               padding: '4px 0',

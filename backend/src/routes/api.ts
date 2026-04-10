@@ -24,10 +24,10 @@ router.post('/ingest', async (req: Request, res: Response) => {
         error: 'Missing required fields: rawText, sourceType',
       });
     }
-    if (!['slack', 'gmail'].includes(sourceType)) {
+    if (!['slack', 'gmail', 'meeting'].includes(sourceType)) {
       return res.status(400).json({
         success: false,
-        error: 'sourceType must be "slack" or "gmail"',
+        error: 'sourceType must be "slack", "gmail", or "meeting"',
       });
     }
 

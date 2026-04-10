@@ -5,11 +5,13 @@
 
 import mongoose from 'mongoose';
 import neo4j, { Driver } from 'neo4j-driver';
-import { ChromaClient, Collection } from 'chromadb';
+import { CloudClient, CollectionHandle } from 'chromadb';
+import { DefaultEmbeddingFunction } from '@chroma-core/default-embed';
 
 let neo4jDriver: Driver | null = null;
-let chromaClient: ChromaClient | null = null;
-let chromaCollection: Collection | null = null;
+let chromaClient: CloudClient | null = null;
+let chromaCollection: CollectionHandle | null = null;
+const embeddingFunction = new DefaultEmbeddingFunction();
 
 /**
  * Connect to MongoDB using Mongoose.
@@ -79,13 +81,21 @@ export function getNeo4jDriver(): Driver {
 /**
  * Connect to ChromaDB and get/create the decisions collection.
  */
-export async function connectChroma(): Promise<Collection> {
-  const chromaUrl = process.env.CHROMA_URL || 'http://localhost:8000';
+export async function connectChroma(): Promise<CollectionHandle> {
+  const apiKey = process.env.CHROMA_API_KEY || 'ck-YnJQvc6hxM2DK7u5tMMZYpk3PTHirH72vbPeng5zHdu';
+  const tenant = process.env.CHROMA_TENANT || 'e9862145-f1b6-48b0-aca8-c311e9f3b8ae';
+  const database = process.env.CHROMA_DATABASE || 'SunHacks';
+  
   try {
-    chromaClient = new ChromaClient({ path: chromaUrl });
+    chromaClient = new CloudClient({
+      apiKey,
+      tenant,
+      database
+    });
     chromaCollection = await chromaClient.getOrCreateCollection({
       name: 'omre_decisions',
       metadata: { description: 'OMRE decision embeddings for semantic search' },
+      embeddingFunction,
     });
     console.log('✅ ChromaDB connected — collection: omre_decisions');
     return chromaCollection;
@@ -98,7 +108,7 @@ export async function connectChroma(): Promise<Collection> {
 /**
  * Get the ChromaDB collection instance.
  */
-export function getChromaCollection(): Collection {
+export function getChromaCollection(): CollectionHandle {
   if (!chromaCollection) throw new Error('ChromaDB collection not initialized');
   return chromaCollection;
 }

@@ -2,7 +2,7 @@
 // API Client — connects to OMRE backend
 // ============================================================
 
-import type { QueryResponse, DecisionSummary, IngestResponse } from './types';
+import type { QueryResponse, DecisionSummary, DecisionDetail, IngestResponse, StalkerStatus } from './types';
 
 const API_BASE = '/api';
 
@@ -27,7 +27,7 @@ export async function submitQuery(queryText: string): Promise<QueryResponse> {
  */
 export async function ingestText(
   rawText: string,
-  sourceType: 'slack' | 'gmail'
+  sourceType: 'slack' | 'gmail' | 'meeting'
 ): Promise<IngestResponse> {
   const res = await fetch(`${API_BASE}/ingest`, {
     method: 'POST',
@@ -51,4 +51,37 @@ export async function fetchDecisions(): Promise<DecisionSummary[]> {
   }
   const data = await res.json();
   return data.decisions;
+}
+
+/**
+ * Fetch full decision detail by ID.
+ */
+export async function fetchDecisionDetail(id: string): Promise<DecisionDetail> {
+  const res = await fetch(`${API_BASE}/decisions/${id}`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch decision (${res.status})`);
+  }
+  return res.json();
+}
+
+/**
+ * Trigger passive stalking (fire and forget).
+ */
+export async function triggerStalker(): Promise<void> {
+  try {
+    await fetch(`${API_BASE}/stalker/trigger`, { method: 'POST' });
+  } catch {
+    // Silent — non-critical
+  }
+}
+
+/**
+ * Fetch stalker status and activity log.
+ */
+export async function fetchStalkerStatus(): Promise<StalkerStatus> {
+  const res = await fetch(`${API_BASE}/stalker/status`);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch stalker status (${res.status})`);
+  }
+  return res.json();
 }

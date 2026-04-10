@@ -39,12 +39,13 @@ const ExtractionSchema = z.object({
  */
 export async function extractReasoning(
   rawText: string,
-  sourceType: 'slack' | 'gmail'
+  sourceType: 'slack' | 'gmail' | 'meeting'
 ): Promise<ExtractionResult> {
   const llm = new ChatGroq({
     apiKey: process.env.GROQ_API_KEY,
-    model: 'llama-3.3-70b-versatile',
+    model: 'llama-3.1-8b-instant', // 8b-instant for token efficiency
     temperature: 0.1, // Low temp for deterministic extraction
+    maxTokens: 1500, // Cap extraction output
   });
 
   // Use LangChain's withStructuredOutput for type-safe extraction

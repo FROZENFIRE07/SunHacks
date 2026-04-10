@@ -18,7 +18,7 @@ export interface Decision {
   tradeoffsIdentified: string[];
   selectedPath: string;
   justification: string;
-  sourceType: 'slack' | 'gmail';
+  sourceType: 'slack' | 'gmail' | 'meeting';
 }
 
 /**
@@ -34,7 +34,7 @@ export interface ReasoningStep {
  * Source provenance — traces back to the original communication.
  */
 export interface Provenance {
-  type: 'slack' | 'gmail';
+  type: 'slack' | 'gmail' | 'meeting';
   link: string;
   snippet: string;
   timestamp: string;
@@ -55,7 +55,7 @@ export interface QueryResponse {
  */
 export interface IngestRequest {
   rawText: string;
-  sourceType: 'slack' | 'gmail';
+  sourceType: 'slack' | 'gmail' | 'meeting';
 }
 
 /**
