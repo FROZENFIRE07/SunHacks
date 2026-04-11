@@ -1028,6 +1028,61 @@ body {
   background: var(--gradient-glow);
 }
 
+/* ─── GitHub URL Input ───────────────────────────────────── */
+.github-url-section {
+  margin-bottom: 12px;
+}
+
+.github-url-row {
+  display: flex;
+  gap: 8px;
+}
+
+.github-url-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.github-url-input::placeholder {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.github-url-input:focus {
+  border-color: var(--border-active);
+}
+
+.github-fetch-btn {
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--accent-silver);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+}
+
+.github-fetch-btn:hover:not(:disabled) {
+  background: var(--accent-white);
+  color: #000;
+  border-color: var(--accent-white);
+}
+
+.github-fetch-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* ─── Ingest Modal ───────────────────────────────────────── */
 .modal-overlay {
   position: fixed;
